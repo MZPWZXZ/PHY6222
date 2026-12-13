@@ -2,6 +2,17 @@
 
 ## 2026-12-13
 
+### 2026-12-13 02 构建与镜像头加固
+
+- `CMakeLists.txt`:链接选项增加 `--no-warn-rwx-segments`,消除 Boot
+  链接时的 RWX 段告警;
+- `shared/image.h`:增加 `_Static_assert(sizeof(hdr) == 128)`,防止头
+  结构体与打包工具不一致;
+- `README.md`:补充板级默认引脚表;`docs/porting.md`:补充 ROM 跳转表与
+  串口 IAP 的中断分发说明;
+- 验证:clean build 通过,自研代码零警告;`dist/phy6222_app.bin` 头部
+  与 CRC32 校验通过;Boot loader 段 88B。
+
 ### 2026-12-13 01 初始工程:PHY6222 Boot + APP 框架
 
 - 从原厂 **PHY62XX SDK 3.1.1** 裁剪出驱动/芯片头/OSAL/BLE 头文件,

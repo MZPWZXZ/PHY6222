@@ -89,7 +89,17 @@ PROVIDE(drv_disable_irq = 0x0000a975);
    `AT > ...` 使其不占 SRAM;
 3. 确保 `bsp_clock_init()`(使能 SPIF 缓存)**之后**才调用这些函数。
 
-## 7. 验证清单
+## 7. 中断与 IAP 注意事项
+
+- PHY6222 没有 VTOR,应用中断由 ROM 跳转表分发。原厂 UART 驱动在
+  `hal_uart_init()` 中执行
+  `JUMP_FUNCTION(UART0_IRQ_HANDLER) = &hal_UART0_IRQHandler`,Boot 的
+  串口 IAP 依赖这条路径。若移植到 ROM 版本不同的芯片,需确认跳转表
+  表项编号(`misc/jump_function.h`)与 ROM 一致。
+- Boot 的 IAP 只在前台运行,不涉及中断嵌套;APP 若使用 UART 中断接收,
+  同样依赖上述跳转表机制。
+
+## 8. 验证清单
 
 - `cmake --build build` 零错误;
 - `port/`、`src/`、`boot/`、`shared/` 代码零警告(`-Wall -Wextra -Werror`);

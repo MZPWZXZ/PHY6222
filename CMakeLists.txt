@@ -145,6 +145,7 @@ function(phy6222_add_firmware TARGET_NAME LD_SCRIPT)
         -nostartfiles
         -nostdlib
         -Wl,--gc-sections
+        -Wl,--no-warn-rwx-segments
         -Wl,-Map=${CMAKE_BINARY_DIR}/${TARGET_NAME}.map
         -T${LD_SCRIPT}
         -T${ROM_SYMBOLS_SCRIPT}

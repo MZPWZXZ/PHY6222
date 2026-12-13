@@ -115,7 +115,19 @@ APP 仍然由 Boot 校验后启动。
 > Boot 自身的 SRAM 段由下载工具决定落盘位置(通常位于低地址),
 > 不假设固定地址;APP 分区固定 `0x11011000`。
 
-## 6. 已知限制
+## 6. 板级默认引脚
+
+| 功能 | 引脚 | 配置位置 |
+| --- | --- | --- |
+| 调试串口 TX | `P09` | `src/bsp/board.h` |
+| 调试串口 RX | `P10` | 同上 |
+| 指示灯 | `P11`(高电平点亮) | 同上 |
+| 用户按键 | `P14`(预留,示例未使用) | 同上 |
+
+换板时只需修改 `board.h` 与对应的 `bsp_*.c`;引脚定义来自原厂例程的
+常见接法,请以实际原理图为准。
+
+## 7. 已知限制
 
 - **BLE 协议栈未集成**:原厂 `lib/rf.lib`、`lib/ble_host.lib` 为 ARMCC 预编译库,
   GCC 无法链接;如需 BLE,请使用原厂 Keil 工程,或提供 GCC 版库后在此框架上扩展。
@@ -125,14 +137,14 @@ APP 仍然由 Boot 校验后启动。
   [docs/porting.md](docs/porting.md)。
 - **无 RTOS**:示例为前后台程序。
 
-## 7. 文档
+## 8. 文档
 
 - [docs/architecture.md](docs/architecture.md):分层与启动流程
 - [docs/iap_protocol.md](docs/iap_protocol.md):串口升级协议
 - [docs/porting.md](docs/porting.md):GCC 移植说明与已知差异
 - [AGENTS.md](AGENTS.md):仓库开发纪律
 
-## 8. 许可
+## 9. 许可
 
 原厂 SDK 代码版权归奉加微(Phyplus)所有,使用须遵守其 SDK 许可;
 ARM CMSIS 头文件遵循 Apache-2.0。详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
