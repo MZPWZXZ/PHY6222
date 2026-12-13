@@ -45,14 +45,14 @@
             <NotGenerated>0</NotGenerated>
             <InvalidFlash>1</InvalidFlash>
           </TargetStatus>
-          <OutputDirectory>.\Objects\Boot\\</OutputDirectory>
+          <OutputDirectory>.\Objects\Boot\</OutputDirectory>
           <OutputName>phy6222_boot</OutputName>
           <CreateExecutable>1</CreateExecutable>
           <CreateLib>0</CreateLib>
           <CreateHexFile>1</CreateHexFile>
           <DebugInformation>1</DebugInformation>
           <BrowseInformation>1</BrowseInformation>
-          <ListingPath>.\Listings\Boot\\</ListingPath>
+          <ListingPath>.\Listings\Boot\</ListingPath>
           <HexFormatSelection>1</HexFormatSelection>
           <Merge32K>0</Merge32K>
           <CreateBatchFile>0</CreateBatchFile>
@@ -371,7 +371,7 @@
             <ScatterFile>.\phy6222_boot.sct</ScatterFile>
             <IncludeLibs />
             <IncludeLibsPath />
-            <Misc>--symdefs=..\third_party\phy62xx_sdk\misc\bb_rom_sym_m0.txt</Misc>
+            <Misc>..\third_party\phy62xx_sdk\misc\bb_rom_sym_m0.txt</Misc>
             <LinkerInputFile />
             <DisabledWarnings />
           </LDads>
@@ -526,14 +526,14 @@
             <NotGenerated>0</NotGenerated>
             <InvalidFlash>1</InvalidFlash>
           </TargetStatus>
-          <OutputDirectory>.\Objects\App\\</OutputDirectory>
+          <OutputDirectory>.\Objects\App\</OutputDirectory>
           <OutputName>phy6222_app</OutputName>
           <CreateExecutable>1</CreateExecutable>
           <CreateLib>0</CreateLib>
           <CreateHexFile>1</CreateHexFile>
           <DebugInformation>1</DebugInformation>
           <BrowseInformation>1</BrowseInformation>
-          <ListingPath>.\Listings\App\\</ListingPath>
+          <ListingPath>.\Listings\App\</ListingPath>
           <HexFormatSelection>1</HexFormatSelection>
           <Merge32K>0</Merge32K>
           <CreateBatchFile>0</CreateBatchFile>
@@ -852,7 +852,7 @@
             <ScatterFile>.\phy6222_app.sct</ScatterFile>
             <IncludeLibs />
             <IncludeLibsPath />
-            <Misc>--symdefs=..\third_party\phy62xx_sdk\misc\bb_rom_sym_m0.txt</Misc>
+            <Misc>..\third_party\phy62xx_sdk\misc\bb_rom_sym_m0.txt</Misc>
             <LinkerInputFile />
             <DisabledWarnings />
           </LDads>
@@ -866,6 +866,21 @@
               <FileName>startup_phy6222.s</FileName>
               <FileType>2</FileType>
               <FilePath>..\port\keil\startup_phy6222.s</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>app</GroupName>
+          <Files>
+            <File>
+              <FileName>main.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\src\main.c</FilePath>
+            </File>
+            <File>
+              <FileName>app_demo.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\src\app\app_demo.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -941,21 +956,6 @@
               <FileName>watchdog.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\third_party\phy62xx_sdk\components\driver\watchdog\watchdog.c</FilePath>
-            </File>
-          </Files>
-        </Group>
-        <Group>
-          <GroupName>app</GroupName>
-          <Files>
-            <File>
-              <FileName>main.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\src\main.c</FilePath>
-            </File>
-            <File>
-              <FileName>app_demo.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\src\app\app_demo.c</FilePath>
             </File>
           </Files>
         </Group>

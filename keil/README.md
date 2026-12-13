@@ -30,6 +30,11 @@
    - `dist/phy6222_boot.hex`(Boot);
    - `dist/phy6222_app.bin` / `dist/phy6222_app.hex`(App)。
 
+> **更新工程或首次编译前**,建议删除 `keil/Objects/`、`keil/Listings/`
+> 和 `keil/phy6222.uvoptx`(uVision 的用户选项缓存),再重新打开工程。
+> 旧的 `.o`/`.uvoptx` 会让 uVision 复用过期配置,表现为同一文件被编译两次、
+> 对象被改名成 `xxx_1.o`。
+
 App 的 post-build 依次执行:
 
 ```

@@ -26,6 +26,10 @@ LR_LOADER 0x1FFFF400 0x00000400 {
   }
 }
 
-ER_STACK 0x1FFFF800 UNINIT 0x00000800 {
-  * (STACK)
+; Stack must live outside 0x1FFF1838..0x1FFFF400, otherwise Boot would
+; overwrite its own stack while copying the APP image into SRAM.
+LR_STACK 0x1FFFF800 0x00000800 {
+  ER_STACK 0x1FFFF800 UNINIT 0x00000800 {
+    * (STACK)
+  }
 }

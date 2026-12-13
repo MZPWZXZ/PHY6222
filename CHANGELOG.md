@@ -2,6 +2,19 @@
 
 ## 2026-12-13
 
+### 2026-12-13 06 修复 Keil 链接脚本与重复源文件
+
+- `keil/*.sct`:栈区改为合法的「加载域 + 执行域」写法
+  (`LR_STACK { ER_STACK ... UNINIT { * (STACK) } }`),修复
+  `L6630E/L6629E/L6226E/L6292E` 等解析错误;
+- `keil/phy6222.uvprojx`:重建两个 Target 的源码组,去掉重复的
+  bsp/shared/driver 组(此前 Boot/App 各 9 组、30 个文件,导致同一文件
+  编译两次、对象被改名);现在 Boot 16 个文件、App 15 个文件,无重复;
+- Linker Misc 恢复为原厂写法(裸路径作为 symdefs 输入);
+  Boot/App 输出目录改为 `Objects\Boot\`、`Objects\App\`;
+- `keil/README.md`:补充「更新工程后删除 Objects/Listings/uvoptx」;
+- GCC 构建不受影响。
+
 ### 2026-12-13 05 Keil 工程健壮性修正
 
 - `keil/phy6222.uvprojx`:Linker Misc 由裸路径改为显式

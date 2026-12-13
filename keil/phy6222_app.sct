@@ -19,6 +19,9 @@ LR_APP 0x1FFF1838 0x0000DBC8 {
   }
 }
 
-ER_STACK 0x1FFFF800 UNINIT 0x00000800 {
-  * (STACK)
+; Stack is placed outside the APP image (image must end at 0x1FFFF400).
+LR_STACK 0x1FFFF800 0x00000800 {
+  ER_STACK 0x1FFFF800 UNINIT 0x00000800 {
+    * (STACK)
+  }
 }
