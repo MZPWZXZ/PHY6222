@@ -430,6 +430,11 @@
               <FileType>1</FileType>
               <FilePath>..\port\rom_globals.c</FilePath>
             </File>
+            <File>
+              <FileName>chip_id.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\port\chip_id.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
@@ -464,11 +469,6 @@
               <FileName>watchdog.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\third_party\phy62xx_sdk\components\driver\watchdog\watchdog.c</FilePath>
-            </File>
-            <File>
-              <FileName>rf.lib</FileName>
-              <FileType>4</FileType>
-              <FilePath>..\third_party\phy62xx_sdk\lib\rf.lib</FilePath>
             </File>
           </Files>
         </Group>

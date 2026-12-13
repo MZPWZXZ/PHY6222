@@ -2,6 +2,15 @@
 
 ## 2026-12-13
 
+### 2026-12-13 10 用本地实现替代 rf.lib
+
+- 链接 `rf.lib` 会拖入 `patch.o`、`rf_phy_driver.o`,带来
+  `g_largeHeap`、`dbg_printf`、`hal_pwrmgr_enter_sleep_rtc_reset` 等
+  新的未定义符号(Boot 并不需要 RF/协议栈);
+- 改为在 `port/chip_id.c` 中按 `rf.lib` 的 `patch.o` 机器码等价实现
+  `chip_id_one_bit_hot_convter()`,两个工程移除 `rf.lib`、加入该文件;
+- 更新 `docs/porting.md`、`keil/README.md`、`THIRD_PARTY_NOTICES.md`。
+
 ### 2026-12-13 09 修复 Boot 链接缺失符号
 
 - `port/keil/startup_phy6222.s`:`EXPORT __initial_sp`,解决 MicroLIB

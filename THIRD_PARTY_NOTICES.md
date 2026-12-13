@@ -17,8 +17,9 @@
   - `components/osal/**`、`components/ble/**`、`components/libraries/crc16`:
     OSAL/BLE 头文件(为后续扩展保留);
   - `misc/**`:跳转表、ROM 符号表等;
-  - `lib/*.lib`:原厂 ARMCC 预编译库。当前只链接 `rf.lib`
-    (提供 `chip_id_one_bit_hot_convter()` 等),`ble_host.lib` 未链接。
+- `lib/*.lib`:原厂 ARMCC 预编译库,**当前未链接**。
+  其中 `rf.lib` 的 `chip_id_one_bit_hot_convter()` 已在
+  `port/chip_id.c` 中做等价实现,避免 Boot 引入 RF/协议栈代码。
 - 裁剪说明:未包含 `example/`、`components/ethermind/`、`components/profiles/`
   等与本工程无关的大体积内容。
 
