@@ -13,8 +13,24 @@ __pycache__/
 .vscode/
 .idea/
 *.uvguix.*
+*.uvoptx
+*.uvprojx.bak
 *.swp
 *~
+
+# Keil 构建产物
+keil/Objects/
+keil/Listings/
+keil/RTE/
+*.axf
+*.dep
+*.iex
+*.lnp
+*.lst
+*.crf
+*.o
+*.d
+JLinkLog.txt
 
 # 临时文件
 *.raw

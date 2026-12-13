@@ -99,7 +99,32 @@ PROVIDE(drv_disable_irq = 0x0000a975);
 - Boot 的 IAP 只在前台运行,不涉及中断嵌套;APP 若使用 UART 中断接收,
   同样依赖上述跳转表机制。
 
-## 8. 验证清单
+## 8. Keil(ARMCC)工程
+
+Keil 工程在 `keil/phy6222.uvprojx`(Target:Boot / App),使用
+`port/keil/startup_phy6222.s` 与 `keil/*.sct`。与 GCC 的对应关系:
+
+| 概念 | `.sct`(armlink) | `.ld`(GNU ld) |
+| --- | --- | --- |
+| 地址范围 | `LR_x 0x... 0x...` | `MEMORY { }` + `> region` |
+| 加载/运行关系 | LR 与 ER 的地址对 | `AT()` / `LOADADDR()` |
+| 入口段优先 | `*.o (RESET, +First)` | `KEEP(*(.vectors))` |
+| 未指定段 | `.ANY (+RO)` 自动填充 | 通配符按顺序匹配(需兜底段) |
+| 未初始化数据 | `+ZI` | `(NOLOAD)` |
+| 自定义段 | `* (boot_loader_area)` | `KEEP(*(boot_loader_area))` |
+| ROM 符号 | 链接器 Misc 传入 `bb_rom_sym_m0.txt` | `port/rom_symbols.ld` |
+
+注意:
+
+1. 必须使用 **ARM Compiler 5**:原厂 `types.h` 的 `__align` 等关键字
+   AC6(clang)不支持;
+2. `__asm volatile(...)` 已全部替换为 CMSIS 内建函数
+   (`__NOP`/`__DSB`/`__disable_irq`/`__set_MSP`),两套编译器通用;
+3. Keil 使用 **MicroLIB**,因此不编译 `port/libc_shim.c`;
+4. Boot 的搬运函数通过段名 `boot_loader_area` 定位,修改函数所在文件时
+   必须同步 `.sct` 与 `.ld` 中的选择器。
+
+## 9. 验证清单
 
 - `cmake --build build` 零错误;
 - `port/`、`src/`、`boot/`、`shared/` 代码零警告(`-Wall -Wextra -Werror`);

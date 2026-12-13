@@ -39,7 +39,8 @@ typedef struct
     uint32_t reserved[24];   /**< 预留,填充到 128 字节 */
 } phy6222_image_hdr_t;
 
-#if defined(__STDC_VERSION__) && (__STDC_VERSION__ >= 201112L)
+#if defined(__GNUC__) && !defined(__CC_ARM) && \
+    defined(__STDC_VERSION__) && (__STDC_VERSION__ >= 201112L)
 _Static_assert(sizeof(phy6222_image_hdr_t) == PHY6222_IMG_HDR_SIZE,
                "镜像头大小与打包工具不一致");
 #endif

@@ -45,7 +45,7 @@ SECTIONS
     .boot_loader :
     {
         . = ALIGN(4);
-        KEEP(*(.boot_loader_area))
+        KEEP(*(boot_loader_area))
         . = ALIGN(4);
     } > loader
 

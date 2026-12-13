@@ -1,0 +1,24 @@
+; *****************************************************************************
+; PHY6222 APP 分散加载文件(Keil armlink)
+;
+; 与 startup/phy6222_app.ld 对应:
+;   - 整块镜像从 0x1FFF1838 开始(加载地址 = 运行地址);
+;   - 镜像上限 0x1FFFF400(Boot 的搬运代码所在地址);
+;   - 栈 0x1FFFF800 起 2KB(UNINIT,不占镜像)。
+;
+; 编译后由 fromelf 生成 SRAM 映像,tools/mkimage.py 再为它加上
+; 128 字节镜像头并放到 Flash 0x11011000。
+; *****************************************************************************
+LR_APP 0x1FFF1838 0x0000DBC8 {
+  ER_APP 0x1FFF1838 0x0000DBC8 {
+    *.o (RESET, +First)
+    *(InRoot$$Sections)
+    .ANY (+RO)
+    .ANY (+RW)
+    .ANY (+ZI)
+  }
+}
+
+ER_STACK 0x1FFFF800 UNINIT 0x00000800 {
+  * (STACK)
+}

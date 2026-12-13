@@ -2,6 +2,22 @@
 
 ## 2026-12-13
 
+### 2026-12-13 04 增加 Keil(MDK)工程
+
+- 新增 `keil/phy6222.uvprojx`(Boot / App 双 Target)、
+  `keil/phy6222_boot.sct`、`keil/phy6222_app.sct`、
+  `port/keil/startup_phy6222.s` 与 `keil/README.md`;
+- 源码改为双编译器通用:内联汇编替换为 CMSIS 内建函数
+  (`__NOP`/`__DSB`/`__disable_irq`/`__set_MSP`),Boot 搬运函数段名
+  由 `.boot_loader_area` 改为 `boot_loader_area`,`image.h` 的静态断言
+  仅在 GCC 下启用;
+- `tools/mkimage.py` 增加 `--raw` 输入,供 Keil `fromelf` 产物打包;
+- README / AGENTS / docs/porting 增加 Keil 构建说明与 `.sct`↔`.ld`
+  对照表;`.gitignore` 增加 Keil 产物;
+- 验证:GCC 构建通过(Boot SRAM 10620B、loader 100B,App 7636B,
+  app.bin 头部/CRC 校验通过);Keil 工程基于原厂模板生成,
+  当前环境无 MDK,**未编译验证**。
+
 ### 2026-12-13 03 修复 build.bat
 
 - `build.bat` 改为纯 ASCII + CRLF:之前 UTF-8/LF 的批处理在 cmd 下会被

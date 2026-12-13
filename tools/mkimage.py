@@ -5,9 +5,13 @@ APP 的 ELF 直接链接在运行地址(0x1FFF1838),objcopy 生成的 RAW bin �
 "SRAM 逐字节映像"。本工具在它前面加 128 字节镜像头,得到可写入
 Flash 0x11011000 的完整镜像,并同步生成 Intel HEX。
 
-用法:
+用法(GCC):
     python tools/mkimage.py --elf build/phy6222_app.elf \
         --objcopy arm-none-eabi-objcopy \
+        --out dist/phy6222_app.bin --hex dist/phy6222_app.hex
+
+用法(Keil:输入 fromelf 生成的 raw bin):
+    python tools/mkimage.py --raw Objects/phy6222_app_raw.bin \
         --out dist/phy6222_app.bin --hex dist/phy6222_app.hex
 
 镜像头格式见 shared/image.h。
@@ -51,18 +55,26 @@ def write_ihex(path, data, base):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--elf", required=True)
-    ap.add_argument("--objcopy", required=True)
+    src = ap.add_mutually_exclusive_group(required=True)
+    src.add_argument("--elf", help="ELF 文件(配合 --objcopy)")
+    src.add_argument("--raw", help="已由 fromelf 生成的裸 bin")
+    ap.add_argument("--objcopy", help="arm-none-eabi-objcopy 路径")
     ap.add_argument("--nm", help="保留参数(兼容旧调用)")
     ap.add_argument("--out", required=True, help="输出镜像 bin(含镜像头)")
     ap.add_argument("--hex", help="输出 Intel HEX(可选)")
     args = ap.parse_args()
 
-    raw_path = args.out + ".raw"
-    subprocess.check_call([args.objcopy, "-O", "binary", args.elf, raw_path])
-    with open(raw_path, "rb") as f:
-        payload = f.read()
-    os.remove(raw_path)
+    if args.raw:
+        with open(args.raw, "rb") as f:
+            payload = f.read()
+    else:
+        if not args.objcopy:
+            raise SystemExit("--elf 模式需要 --objcopy")
+        raw_path = args.out + ".raw"
+        subprocess.check_call([args.objcopy, "-O", "binary", args.elf, raw_path])
+        with open(raw_path, "rb") as f:
+            payload = f.read()
+        os.remove(raw_path)
 
     if len(payload) == 0:
         raise SystemExit("empty payload")
@@ -87,9 +99,15 @@ def main():
     header += b"\x00" * (HDR_SIZE - len(header))
     image = header + payload
 
+    out_dir = os.path.dirname(os.path.abspath(args.out))
+    if out_dir:
+        os.makedirs(out_dir, exist_ok=True)
     with open(args.out, "wb") as f:
         f.write(image)
     if args.hex:
+        hex_dir = os.path.dirname(os.path.abspath(args.hex))
+        if hex_dir:
+            os.makedirs(hex_dir, exist_ok=True)
         write_ihex(args.hex, image, FLASH_BASE)
 
     print("image: %s" % args.out)

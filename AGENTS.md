@@ -9,7 +9,9 @@
 - 目标芯片:**PHY6222**(奉加微 Phyplus,ARM Cortex-M0);
   96KB ROM(BLE 协议栈/跳转表)、64KB SRAM、512KB Flash。
 - 架构:**Boot + APP 双镜像**,均运行在 SRAM,由 ROM/下载工具装载。
-- 工具链:GCC(arm-none-eabi)+ CMake,**不使用 Keil 工程**。
+- 工具链:**Keil MDK(ARM Compiler 5)为主**,同时保留
+  GCC(arm-none-eabi)+ CMake 构建,便于 CI/无 Keil 环境验证。
+  两套构建共用同一份源码与同一内存布局。
 - 驱动来源:**原厂 PHY62XX SDK 3.1.1**,裁剪后放在
   `third_party/phy62xx_sdk/`,尽量保持原样。
 
@@ -37,6 +39,12 @@ cmake -S . -B build -DCMAKE_TOOLCHAIN_FILE=cmake/arm-none-eabi-gcc.cmake
 cmake --build build
 ```
 
+Keil 构建(主推路径,亦是后续接 BLE 的路径):
+
+```
+keil/phy6222.uvprojx   Target: Boot / App   (MDK5 + ARM Compiler 5)
+```
+
 **"测试通过"的定义**(开发期无硬件,以编译级验证为准):
 
 1. 两个目标(`phy6222_boot.elf`、`phy6222_app.elf`)编译链接零错误;
@@ -46,6 +54,11 @@ cmake --build build
    Boot 的 `.boot_loader` ≤ 1KB;
 4. `dist/phy6222_app.bin` 头部字段正确、CRC32 与载荷匹配;
 5. 若改动了链接脚本,检查 `.hex` 中确实包含 0x1FFF 段。
+
+> Keil 工程无法在当前环境验证(未安装 MDK)。修改 `keil/*.sct` 或
+> `keil/phy6222.uvprojx` 时,必须**同步修改** `startup/*.ld` 与
+> `shared/flash_map.h`,并至少保证 GCC 构建通过;Keil 侧需在装有
+> MDK 的机器上人工确认。
 
 链接器对 ROM 绝对符号的
 `Forcing branch to absolute symbol in Thumb mode` 警告属预期,
@@ -89,7 +102,8 @@ cmake --build build
 - **Flash 擦写期间不能执行 Flash 中的代码**:Boot 全部运行在 SRAM;
 - **SPIF 缓存**:`clk_init()` + `hal_spif_cache_init()` 之前不要访问
   0x11000000 处的 XIP 代码;
-- **镜像头与链接脚本必须同步**:改 `startup/*.ld` 的分区常量时,
-  同步改 `shared/flash_map.h`、`shared/image.h`、`tools/mkimage.py`;
+- **镜像头与链接脚本必须同步**:改 `startup/*.ld` 或 `keil/*.sct` 的
+  分区常量时,同步改 `shared/flash_map.h`、`shared/image.h`、
+  `tools/mkimage.py`;
 - **原厂 `my_printf.c`/`pwrmgr.c` 当前不参与编译**,不要误以为可用;
 - 串口 IAP 的 CRC 是 CRC32(IEEE),不是原厂 boot sector 的 CRC16。

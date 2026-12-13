@@ -1,15 +1,14 @@
 /**
  * \file boot_iap.c
- * \brief 串口 IAP:把主机下发的镜像写入 APP 分区
+ * \brief 涓插彛 IAP:鎶婁富鏈轰笅鍙戠殑闀滃儚鍐欏叆 APP 鍒嗗尯
  *
- * 帧格式(详见 docs/iap_protocol.md):
- *   HOST -> BOOT : 'U'                        请求升级
- *   BOOT -> HOST : 'R'                        就绪
- *   HOST -> BOOT : u32 image_size, u32 crc32  (小端)
- *   BOOT -> HOST : 'A'                        参数确认
- *   HOST -> BOOT : 载荷,每 512 字节一块
- *   BOOT -> HOST : 'K' / 'E'                  每块应答
- *   BOOT -> HOST : 'D' / 'E'                  整体校验结果
+ * 甯ф牸寮?璇﹁ docs/iap_protocol.md):
+ *   HOST -> BOOT : 'U'                        璇锋眰鍗囩骇
+ *   BOOT -> HOST : 'R'                        灏辩华
+ *   HOST -> BOOT : u32 image_size, u32 crc32  (灏忕)
+ *   BOOT -> HOST : 'A'                        鍙傛暟纭
+ *   HOST -> BOOT : 杞借嵎,姣?512 瀛楄妭涓€鍧? *   BOOT -> HOST : 'K' / 'E'                  姣忓潡搴旂瓟
+ *   BOOT -> HOST : 'D' / 'E'                  鏁翠綋鏍￠獙缁撴灉
  */
 #include "boot_iap.h"
 #include "bsp_uart.h"
@@ -17,6 +16,7 @@
 #include "image.h"
 #include "crc32.h"
 #include "flash.h"
+#include "bus_dev.h"
 
 #include <stddef.h>
 
@@ -29,9 +29,8 @@ static volatile uint16_t s_rx_head;
 static volatile uint16_t s_rx_tail;
 
 /**
- * \brief UART 接收中断回调:单字节入环形缓冲
- * \param byte 收到的字节
- * \return None
+ * \brief UART 鎺ユ敹涓柇鍥炶皟:鍗曞瓧鑺傚叆鐜舰缂撳啿
+ * \param byte 鏀跺埌鐨勫瓧鑺? * \return None
  */
 static void iap_rx_byte(uint8_t byte)
 {
@@ -45,7 +44,7 @@ static void iap_rx_byte(uint8_t byte)
 }
 
 /**
- * \brief 注册 UART 接收回调
+ * \brief 娉ㄥ唽 UART 鎺ユ敹鍥炶皟
  * \param None
  * \return None
  */
@@ -57,8 +56,8 @@ void boot_iap_init(void)
 }
 
 /**
- * \brief 粗略毫秒延时(16MHz 下约 16000 次循环)
- * \param ms 毫秒
+ * \brief 绮楃暐姣寤舵椂(16MHz 涓嬬害 16000 娆″惊鐜?
+ * \param ms 姣
  * \return None
  */
 static void iap_delay_ms(uint32_t ms)
@@ -69,15 +68,15 @@ static void iap_delay_ms(uint32_t ms)
     {
         for (i = 0U; i < 1600U; i++)
         {
-            __asm volatile ("nop");
+            __NOP();
         }
     }
 }
 
 /**
- * \brief 取一个已接收字节
- * \param timeout_ms 超时时间
- * \return 0~255 为数据,-1 表示超时
+ * \brief 鍙栦竴涓凡鎺ユ敹瀛楄妭
+ * \param timeout_ms 瓒呮椂鏃堕棿
+ * \return 0~255 涓烘暟鎹?-1 琛ㄧず瓒呮椂
  */
 static int iap_getc(uint32_t timeout_ms)
 {
@@ -101,10 +100,9 @@ static int iap_getc(uint32_t timeout_ms)
 }
 
 /**
- * \brief 读 32 位小端整数
- * \param value 输出
- * \param timeout_ms 超时
- * \return 0 成功
+ * \brief 璇?32 浣嶅皬绔暣鏁? * \param value 杈撳嚭
+ * \param timeout_ms 瓒呮椂
+ * \return 0 鎴愬姛
  */
 static int iap_get_u32(uint32_t *value, uint32_t timeout_ms)
 {
@@ -126,9 +124,9 @@ static int iap_get_u32(uint32_t *value, uint32_t timeout_ms)
 }
 
 /**
- * \brief 等待升级请求
- * \param timeout_ms 等待时间
- * \return 1 收到 'U',0 超时
+ * \brief 绛夊緟鍗囩骇璇锋眰
+ * \param timeout_ms 绛夊緟鏃堕棿
+ * \return 1 鏀跺埌 'U',0 瓒呮椂
  */
 int boot_iap_wait_request(uint32_t timeout_ms)
 {
@@ -151,10 +149,10 @@ int boot_iap_wait_request(uint32_t timeout_ms)
 }
 
 /**
- * \brief 擦除覆盖 [addr, addr+size) 的 4KB 扇区
- * \param addr 起始地址
- * \param size 长度
- * \return 0 成功
+ * \brief 鎿﹂櫎瑕嗙洊 [addr, addr+size) 鐨?4KB 鎵囧尯
+ * \param addr 璧峰鍦板潃
+ * \param size 闀垮害
+ * \return 0 鎴愬姛
  */
 static int iap_erase_range(uint32_t addr, uint32_t size)
 {
@@ -173,7 +171,7 @@ static int iap_erase_range(uint32_t addr, uint32_t size)
 }
 
 /**
- * \brief 执行一次完整的 IAP 会话
+ * \brief 鎵ц涓€娆″畬鏁寸殑 IAP 浼氳瘽
  * \param None
  * \return iap_result_t
  */
@@ -236,7 +234,7 @@ iap_result_t boot_iap_run(void)
         bsp_uart_putc('K');
     }
 
-    /* 回读校验:CRC 覆盖"载荷"(头部之后的数据) */
+    /* 鍥炶鏍￠獙:CRC 瑕嗙洊"杞借嵎"(澶撮儴涔嬪悗鐨勬暟鎹? */
     crc = crc32_calc((const uint8_t *)(PHY6222_APP_FLASH_BASE + PHY6222_IMG_HDR_SIZE),
                      image_size - PHY6222_IMG_HDR_SIZE);
     if (crc != image_crc)
