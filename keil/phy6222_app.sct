@@ -1,7 +1,7 @@
 ; *****************************************************************************
 ; PHY6222 APP scatter file (Keil armlink)
 ;
-; Mirrors startup/phy6222_app.ld:
+; Layout:
 ;   - whole image starts at 0x1FFF1838 (load address == execution address);
 ;   - image limit 0x1FFFF400 (Boot copy helper lives there);
 ;   - stack at 0x1FFFF800, 2KB (UNINIT, not part of image).

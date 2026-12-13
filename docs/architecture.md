@@ -77,13 +77,13 @@ BSP 把这些参数固化成 `board.h` 中的板级定义,并提供语义化接�
 
 ## 3. 构建目标
 
-| 目标 | 链接脚本 | 说明 |
+| Target | 分散加载文件 | 说明 |
 | --- | --- | --- |
-| `phy6222_boot.elf` | `startup/phy6222_boot.ld` | .boot_image + .boot_loader |
-| `phy6222_app.elf`  | `startup/phy6222_app.ld`  | 单块 SRAM 映像 |
+| `Boot` | `keil/phy6222_boot.sct` | 主体 + 0x1FFFF400 搬运代码 |
+| `App`  | `keil/phy6222_app.sct`  | 单块 SRAM 映像 |
 
-Boot 只链接 BSP + 驱动中必要的部分;APP 额外链接应用层。
-`gc-sections` 保证未使用的驱动函数不会进入镜像。
+Boot 只编译 BSP + 驱动中必要的部分;App 额外编译应用层。
+未引用的段由 armlink 自动丢弃。
 
 ## 4. 为什么 APP 不做 XIP
 
@@ -97,5 +97,5 @@ Boot 只链接 BSP + 驱动中必要的部分;APP 额外链接应用层。
 
 - 原厂驱动使用 `HAL_ENTER_CRITICAL_SECTION()`(映射到 ROM 的
   `drv_disable_irq()/drv_enable_irq()`),本工程直接沿用;
-- ROM 符号通过 `port/rom_symbols.ld` 以绝对地址 `PROVIDE` 引入,
-  由 `third_party/phy62xx_sdk/misc/bb_rom_sym_m0.txt` 自动生成。
+- ROM 符号通过 Keil 的 Linker Misc 传入原厂
+  `third_party/phy62xx_sdk/misc/bb_rom_sym_m0.txt`(SYMDEFS)引入。

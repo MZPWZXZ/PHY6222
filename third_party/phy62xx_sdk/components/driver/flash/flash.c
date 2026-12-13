@@ -1,4 +1,4 @@
-﻿/**************************************************************************************************
+/**************************************************************************************************
 
     Phyplus Microelectronics Limited confidential and proprietary.
     All rights reserved.
@@ -104,7 +104,7 @@ __ATTR_SECTION_SRAM__  static inline void spif_unlock(uint32_t vic_iser)
     HAL_EXIT_CRITICAL_SECTION();
 }
 
-void hal_cache_tag_flush(void)
+static void hal_cache_tag_flush(void)
 {
     HAL_ENTER_CRITICAL_SECTION();
     uint32_t cb = AP_PCR->CACHE_BYPASS;
@@ -542,4 +542,3 @@ void LOG_CHIP_MADDR(void)
         LOG("[CHIP_MADDR UNCHECKED]\n");
     }
 }
-

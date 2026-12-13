@@ -1,29 +1,24 @@
 # 原厂 SDK 修改记录
 
-目录 `third_party/phy62xx_sdk/` 来自 PhyPlus **PHY62XX SDK 3.1.1**,
-为适配 GCC 构建做了以下**最小改动**。除本文件列出的内容外,
-`components/driver/` 下代码与官方版本一致。
+`third_party/phy62xx_sdk/` 来自 PhyPlus **PHY62XX SDK 3.1.1**。
 
-## 1. components/driver/flash/flash.c
+**本仓库未修改任何原厂源码。** 与官方 SDK 相比只有"裁剪"和"选择编译":
 
-```diff
--static void hal_cache_tag_flush(void)
-+void hal_cache_tag_flush(void)
-```
+## 1. 裁剪
 
-原因:`components/driver/flash/flash.h` 已将该函数声明为非 static,
-ARMCC 允许"先非 static 声明、后 static 定义",GCC 直接报错:
+未包含 `example/`、`components/ethermind/`、`components/profiles/`、
+`lib/` 之外的大型二进制等与本工程无关的内容。
 
-```
-error: static declaration of 'hal_cache_tag_flush' follows non-static declaration
-```
-
-## 2. 未参与编译的原厂文件(源码保留,未修改)
+## 2. 未参与编译的原厂文件
 
 | 文件 | 原因 |
 | --- | --- |
-| `components/driver/pwrmgr/pwrmgr.c` | `_section_standby_code_` 段混放代码与数据,GCC 报 section type conflict;本工程由 `port/pwrmgr_stub.c` 提供空实现 |
-| `components/driver/log/my_printf.c` | 存在 static 冲突与回调原型不一致;`DEBUG_INFO=0` 时不需要 |
-| `lib/*.lib` | ARMCC 预编译库,GCC 无法链接 |
+| `components/driver/pwrmgr/pwrmgr.c` | 本工程不进入睡眠,由 `port/pwrmgr_stub.c` 提供空实现 |
+| `components/driver/log/my_printf.c` | `DEBUG_INFO=0` 时日志宏展开为空,不需要 |
+| `lib/rf.lib`、`lib/ble_host.lib` | 当前未启用 BLE;需要时在 Keil 工程中加入 |
 
-启用方式见仓库根目录 `docs/porting.md`。
+## 3. 编译配置
+
+原厂源码需要的宏(`PHY_MCU_TYPE`、`CFG_SLEEP_MODE`、`DEBUG_INFO`)
+通过 `keil/phy6222.uvprojx` 的 `Define` 传入,ROM 绝对符号通过
+Linker Misc 的 `misc/bb_rom_sym_m0.txt` 引入,均未改动源码。

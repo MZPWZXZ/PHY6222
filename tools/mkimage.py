@@ -1,17 +1,13 @@
 #!/usr/bin/env python3
-"""APP 镜像打包工具。
+"""APP 镜像打包工具(Keil 版)。
 
-APP 的 ELF 直接链接在运行地址(0x1FFF1838),objcopy 生成的 RAW bin 就是
-"SRAM 逐字节映像"。本工具在它前面加 128 字节镜像头,得到可写入
-Flash 0x11011000 的完整镜像,并同步生成 Intel HEX。
+输入:Keil post-build 里 fromelf 生成的裸 bin(0x1FFF1838 起的 SRAM 映像)。
+处理:在前面加 128 字节镜像头(magic/长度/CRC32 等),输出:
+  - *.bin:可写入 Flash 0x11011000 的完整镜像(串口 IAP 使用);
+  - *.hex:同一镜像的 Intel HEX(可用下载工具直接烧 APP 分区)。
 
-用法(GCC):
-    python tools/mkimage.py --elf build/phy6222_app.elf \
-        --objcopy arm-none-eabi-objcopy \
-        --out dist/phy6222_app.bin --hex dist/phy6222_app.hex
-
-用法(Keil:输入 fromelf 生成的 raw bin):
-    python tools/mkimage.py --raw Objects/phy6222_app_raw.bin \
+用法:
+    python tools/mkimage.py --raw Objects/App/phy6222_app_raw.bin \
         --out dist/phy6222_app.bin --hex dist/phy6222_app.hex
 
 镜像头格式见 shared/image.h。
@@ -20,7 +16,6 @@ Flash 0x11011000 的完整镜像,并同步生成 Intel HEX。
 import argparse
 import os
 import struct
-import subprocess
 import sys
 import time
 import zlib
@@ -55,26 +50,13 @@ def write_ihex(path, data, base):
 
 def main():
     ap = argparse.ArgumentParser()
-    src = ap.add_mutually_exclusive_group(required=True)
-    src.add_argument("--elf", help="ELF 文件(配合 --objcopy)")
-    src.add_argument("--raw", help="已由 fromelf 生成的裸 bin")
-    ap.add_argument("--objcopy", help="arm-none-eabi-objcopy 路径")
-    ap.add_argument("--nm", help="保留参数(兼容旧调用)")
+    ap.add_argument("--raw", required=True, help="fromelf 生成的裸 bin")
     ap.add_argument("--out", required=True, help="输出镜像 bin(含镜像头)")
     ap.add_argument("--hex", help="输出 Intel HEX(可选)")
     args = ap.parse_args()
 
-    if args.raw:
-        with open(args.raw, "rb") as f:
-            payload = f.read()
-    else:
-        if not args.objcopy:
-            raise SystemExit("--elf 模式需要 --objcopy")
-        raw_path = args.out + ".raw"
-        subprocess.check_call([args.objcopy, "-O", "binary", args.elf, raw_path])
-        with open(raw_path, "rb") as f:
-            payload = f.read()
-        os.remove(raw_path)
+    with open(args.raw, "rb") as f:
+        payload = f.read()
 
     if len(payload) == 0:
         raise SystemExit("empty payload")
@@ -104,6 +86,7 @@ def main():
         os.makedirs(out_dir, exist_ok=True)
     with open(args.out, "wb") as f:
         f.write(image)
+
     if args.hex:
         hex_dir = os.path.dirname(os.path.abspath(args.hex))
         if hex_dir:

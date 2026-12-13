@@ -1,28 +1,10 @@
-# 构建产物
-build/
-dist/
-*.o
-*.obj
-*.elf
-*.map
-*.a
-__pycache__/
-*.pyc
-
-# 编辑器/IDE
-.vscode/
-.idea/
-*.uvguix.*
-*.uvoptx
-*.uvprojx.bak
-*.swp
-*~
-
 # Keil 构建产物
 keil/Objects/
 keil/Listings/
 keil/RTE/
 *.axf
+*.uvoptx
+*.uvguix.*
 *.dep
 *.iex
 *.lnp
@@ -32,6 +14,15 @@ keil/RTE/
 *.d
 JLinkLog.txt
 
-# 临时文件
-*.raw
-*.tmp
+# 产物目录
+dist/
+
+# Python
+__pycache__/
+*.pyc
+
+# 编辑器
+.vscode/
+.idea/
+*.swp
+*~

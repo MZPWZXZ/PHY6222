@@ -1,8 +1,8 @@
-# PHY6222 固件工程
+# PHY6222 固件工程(Keil MDK)
 
 基于**原厂 PHY62XX SDK 3.1.1** 的 PHY6222(ARM Cortex-M0 BLE SoC)固件框架,
 按 **原厂驱动 → BSP → APP** 分层,并把 **Boot** 与 **APP** 拆成两个独立镜像。
-构建系统为 CMake + arm-none-eabi-gcc,不使用 Keil 工程文件。
+构建工具为 **Keil MDK(ARM Compiler 5)**,源码与工程文件即全部内容。
 
 ```
 ┌──────────────────────────────┐
@@ -10,7 +10,7 @@
 ├──────────────────────────────┤
 │ BSP 层    src/bsp/           │  board.h 引脚映射 + 板级封装
 ├──────────────────────────────┤
-│ 驱动层    third_party/       │  原厂 components/driver(尽量零改动)
+│ 驱动层    third_party/       │  原厂 components/driver(保持原样)
 │           phy62xx_sdk/       │
 └──────────────────────────────┘
         ▲                    ▲
@@ -20,36 +20,33 @@
 
 ## 1. 特性
 
-- **原厂驱动原样保留**:`third_party/phy62xx_sdk/components/driver/**` 与官方
-  SDK 3.1.1 一致(仅 `flash.c` 一处 GCC 兼容性改动,见
-  [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md));
-- **Boot/APP 分离**:两个独立 ELF/HEX,Boot 负责镜像校验、搬运、串口升级;
+- **原厂驱动保持原样**:`third_party/phy62xx_sdk/components/driver/**` 与官方
+  SDK 3.1.1 完全一致(见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md));
+- **Boot/APP 分离**:两个独立 Keil Target,各自生成镜像;
 - **镜像格式带校验**:128 字节镜像头 + CRC32,损坏的 APP 不会被启动;
 - **可移植的板级层**:换板只改 `src/bsp/board.h` 与 `bsp_*.c`;
-- **纯 GCC 工具链**:CMake + `arm-none-eabi-gcc`,Windows 一键 `build.bat`。
+- **串口 IAP**:Boot 自带升级协议,配 `tools/iap_host.py` 上位机。
 
 ## 2. 目录结构
 
 ```
-├── CMakeLists.txt            顶层构建(两个镜像)
-├── build.bat                 Windows 一键构建
-├── cmake/                    交叉编译工具链文件
-├── config/                   原厂宏配置 + ARMCC→GCC 兼容前缀头
+├── keil/                     Keil 工程(.uvprojx)与两份 scatter 文件
+│   ├── phy6222.uvprojx       Boot / App 两个 Target
+│   ├── phy6222_boot.sct
+│   ├── phy6222_app.sct
+│   └── README.md             Keil 使用说明与 FAQ
+├── config/                   system_ARMCM0.h(设备头占位)
 ├── shared/                   flash_map.h、image.h、CRC32(Boot/APP 共享)
-├── port/                     GCC 适配层(启动文件、ROM 符号、libc 桩)
-├── startup/                  Boot/APP 两份链接脚本
+├── port/                     ARMCC 适配层
+│   ├── keil/startup_phy6222.s    启动文件(向量表 + __main)
+│   └── pwrmgr_stub.c             低功耗管理最小实现(不睡眠)
 ├── boot/                     Boot 镜像源码(校验、搬运、串口 IAP)
 ├── src/                      APP 镜像源码
 │   ├── main.c
 │   ├── app/                  应用层示例
 │   └── bsp/                  板级支持包
-├── keil/                     Keil 工程(.uvprojx)与两份 scatter 文件
-│   ├── phy6222.uvprojx       Boot / App 两个 Target
-│   ├── phy6222_boot.sct
-│   └── phy6222_app.sct
-├── port/keil/                Keil(ARMCC)启动文件
 ├── tools/                    mkimage.py(镜像打包)、iap_host.py(升级上位机)
-├── docs/                     架构、IAP 协议、移植说明
+├── docs/                     架构、IAP 协议、工程说明
 ├── third_party/
 │   ├── cmsis/                ARM CMSIS Core(Cortex-M0)
 │   └── phy62xx_sdk/          原厂 PHY62XX SDK 3.1.1 裁剪
@@ -58,38 +55,29 @@
 
 ## 3. 快速开始
 
-本工程提供**两种构建方式**,源码与内存布局完全一致:
+环境要求:
 
-### 3.1 Keil(主推,后续接 BLE 也走这条路)
+- **Keil MDK 5** + **ARM Compiler 5**(AC5);
+- **ARM.CMSIS Pack**(工程设备为 `ARMCM0`);
+- **Python 3**(App 的 post-build 打包镜像)。
 
-用 Keil MDK 5 打开 [keil/phy6222.uvprojx](keil/phy6222.uvprojx),
-切换 Target `Boot` / `App` 后 F7 编译。要求 **ARM Compiler 5**、ARM.CMSIS
-Pack 和 Python 3;细节与常见问题见 [keil/README.md](keil/README.md)。
+步骤:
 
-### 3.2 GCC(命令行 / CI)
-
-前置:CMake ≥ 3.20、arm-none-eabi-gcc、Python 3(镜像打包)。
-
-```powershell
-# Windows
-.\build.bat
-
-# 通用
-cmake -S . -B build -DCMAKE_TOOLCHAIN_FILE=cmake/arm-none-eabi-gcc.cmake -DCMAKE_BUILD_TYPE=Debug
-cmake --build build
-```
-
-两种方式产物路径相同:
-
-产物:
+1. 打开 [keil/phy6222.uvprojx](keil/phy6222.uvprojx);
+2. Target 选 `Boot` → `Project → Build Target`(F7);
+3. Target 选 `App` → Build;
+4. 产物:
 
 | 文件 | 用途 |
 | --- | --- |
 | `dist/phy6222_boot.hex` | Boot 镜像,**用原厂下载工具**烧录 |
 | `dist/phy6222_app.bin`  | APP 完整镜像(镜像头 + SRAM 段),用于串口 IAP |
-| `dist/phy6222_app.hex`  | 同上,Intel HEX(0x11011000 起),可用下载工具直接烧 APP 分区 |
+| `dist/phy6222_app.hex`  | 同上,Intel HEX(0x11011000 起),可烧 APP 分区 |
 
-> Keil 的 Flash Download 不能代替原厂下载工具(ROM 引导信息由工具生成)。
+> 更新工程后请先删除 `keil/Objects/`、`keil/Listings/`、`keil/*.uvoptx`
+> 再编译,避免 uVision 复用旧的组/对象缓存。
+
+详细说明与常见错误处理见 [keil/README.md](keil/README.md)。
 
 ## 4. 烧录与升级
 
@@ -98,6 +86,7 @@ cmake --build build
 Boot 的运行地址在 SRAM,下载工具需要把 SRAM 段落到 Flash 并在
 `0x11002000` 生成 ROM 引导信息。**这一步必须使用原厂下载工具**
 (PhyPlusKit / phyburner 等),直接烧 `.hex` 即可,工具会自动处理引导信息。
+Keil 自带的 Flash Download **不能**代替。
 
 ### 4.2 升级 APP(串口 IAP)
 
@@ -129,6 +118,7 @@ APP 仍然由 Boot 校验后启动。
 | `0x1FFF0400` | 1KB | 全局配置区 |
 | `0x1FFF1838` | ≤55KB | 镜像运行区(向量表) |
 | `0x1FFFF400` | 1KB | Boot 搬运代码 |
+| `0x1FFFF800` | 2KB | 栈(UNINIT) |
 | `0x20000000` | — | 栈顶 |
 
 > Boot 自身的 SRAM 段由下载工具决定落盘位置(通常位于低地址),
@@ -148,20 +138,19 @@ APP 仍然由 Boot 校验后启动。
 
 ## 7. 已知限制
 
-- **BLE 协议栈未集成**:原厂 `lib/rf.lib`、`lib/ble_host.lib` 为 ARMCC 预编译库。
-  GCC 构建无法链接;Keil 工程已预留库位置,按
-  [keil/README.md](keil/README.md) 第 6 节加入 `rf.lib`/`ble_host.lib`/
-  `jump_table.c` 即可开始 BLE 开发。原厂 BLE 头文件已保留在 `third_party/`。
+- **BLE 协议栈未集成**:原厂 `lib/rf.lib`、`lib/ble_host.lib` 尚未加入工程;
+  按 [keil/README.md](keil/README.md) 第 6 节加入 `rf.lib`/`ble_host.lib`/
+  `jump_table.c` 即可开始 BLE 开发(BLE 头文件已保留在 `third_party/`)。
 - **低功耗未启用**:`port/pwrmgr_stub.c` 提供"不睡眠"的最小实现;
-  启用原厂 `pwrmgr.c` 需处理其 GCC 段冲突,见
-  [docs/porting.md](docs/porting.md)。
+  启用原厂 `pwrmgr.c` 需同时处理其段放置,见 [docs/porting.md](docs/porting.md)。
 - **无 RTOS**:示例为前后台程序。
 
 ## 8. 文档
 
+- [keil/README.md](keil/README.md):Keil 工程、编译、常见错误
 - [docs/architecture.md](docs/architecture.md):分层与启动流程
 - [docs/iap_protocol.md](docs/iap_protocol.md):串口升级协议
-- [docs/porting.md](docs/porting.md):GCC 移植说明与已知差异
+- [docs/porting.md](docs/porting.md):工程结构与移植说明
 - [AGENTS.md](AGENTS.md):仓库开发纪律
 
 ## 9. 许可

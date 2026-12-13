@@ -52,7 +52,7 @@
           <CreateHexFile>1</CreateHexFile>
           <DebugInformation>1</DebugInformation>
           <BrowseInformation>1</BrowseInformation>
-          <ListingPath>.\Listings\Boot\</ListingPath>
+          <ListingPath>.\Listings\\</ListingPath>
           <HexFormatSelection>1</HexFormatSelection>
           <Merge32K>0</Merge32K>
           <CreateBatchFile>0</CreateBatchFile>
@@ -67,9 +67,9 @@
             <nStopU2X>0</nStopU2X>
           </BeforeCompile>
           <BeforeMake>
-            <RunUserProg1>0</RunUserProg1>
+            <RunUserProg1>1</RunUserProg1>
             <RunUserProg2>0</RunUserProg2>
-            <UserProg1Name />
+            <UserProg1Name>cmd /c if not exist "..\dist" mkdir "..\dist"</UserProg1Name>
             <UserProg2Name />
             <UserProg1Dos16Mode>0</UserProg1Dos16Mode>
             <UserProg2Dos16Mode>0</UserProg2Dos16Mode>
@@ -483,6 +483,21 @@
             </File>
           </Files>
         </Group>
+        <Group>
+          <GroupName>app</GroupName>
+          <Files>
+            <File>
+              <FileName>main.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\src\main.c</FilePath>
+            </File>
+            <File>
+              <FileName>app_demo.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\src\app\app_demo.c</FilePath>
+            </File>
+          </Files>
+        </Group>
       </Groups>
     </Target>
     <Target>
@@ -533,7 +548,7 @@
           <CreateHexFile>1</CreateHexFile>
           <DebugInformation>1</DebugInformation>
           <BrowseInformation>1</BrowseInformation>
-          <ListingPath>.\Listings\App\</ListingPath>
+          <ListingPath>.\Listings\\</ListingPath>
           <HexFormatSelection>1</HexFormatSelection>
           <Merge32K>0</Merge32K>
           <CreateBatchFile>0</CreateBatchFile>
@@ -548,9 +563,9 @@
             <nStopU2X>0</nStopU2X>
           </BeforeCompile>
           <BeforeMake>
-            <RunUserProg1>0</RunUserProg1>
+            <RunUserProg1>1</RunUserProg1>
             <RunUserProg2>0</RunUserProg2>
-            <UserProg1Name />
+            <UserProg1Name>cmd /c if not exist "..\dist" mkdir "..\dist"</UserProg1Name>
             <UserProg2Name />
             <UserProg1Dos16Mode>0</UserProg1Dos16Mode>
             <UserProg2Dos16Mode>0</UserProg2Dos16Mode>
@@ -870,17 +885,22 @@
           </Files>
         </Group>
         <Group>
-          <GroupName>app</GroupName>
+          <GroupName>boot</GroupName>
           <Files>
             <File>
               <FileName>main.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\src\main.c</FilePath>
+              <FilePath>..\boot\main.c</FilePath>
             </File>
             <File>
-              <FileName>app_demo.c</FileName>
+              <FileName>boot_image.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\src\app\app_demo.c</FilePath>
+              <FilePath>..\boot\boot_image.c</FilePath>
+            </File>
+            <File>
+              <FileName>boot_iap.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\boot\boot_iap.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -956,6 +976,21 @@
               <FileName>watchdog.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\third_party\phy62xx_sdk\components\driver\watchdog\watchdog.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>app</GroupName>
+          <Files>
+            <File>
+              <FileName>main.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\src\main.c</FilePath>
+            </File>
+            <File>
+              <FileName>app_demo.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\src\app\app_demo.c</FilePath>
             </File>
           </Files>
         </Group>

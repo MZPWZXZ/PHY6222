@@ -3,16 +3,13 @@
 # 源码/文档统一 LF
 *.c    text
 *.h    text
-*.S    text
 *.s    text
 *.sct  text
-*.ld   text
 *.md   text
 *.txt  text
 *.py   text
-*.uvprojx text eol=lf
 *.bat  text eol=crlf
-*.ps1  text eol=crlf
+*.uvprojx text eol=lf
 
 # 原厂 SDK 按原样保存(不做换行/编码转换)
 third_party/** -text
@@ -21,5 +18,4 @@ third_party/** -text
 *.hex  text
 *.bin  binary
 *.lib  binary
-*.a    binary
 *.pdf  binary

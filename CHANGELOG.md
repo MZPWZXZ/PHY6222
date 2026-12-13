@@ -2,6 +2,18 @@
 
 ## 2026-12-13
 
+### 2026-12-13 07 移除 GCC 构建,只保留 Keil
+
+- 删除 GCC/CMake 相关文件:`CMakeLists.txt`、`build.bat`、`cmake/`、
+  `startup/*.ld`、`port/phy6222_startup.S`、`port/rom_symbols.ld`、
+  `port/libc_shim.c`、`config/phy62xx_{gcc_compat,sdk_prefix,build_config}.h`;
+- 原厂 `driver/flash/flash.c` 恢复为官方原样(不再需要 GCC 兼容补丁),
+  `THIRD_PARTY_NOTICES.md` 与 `third_party/.../PATCHES.md` 改为"未修改";
+- `tools/mkimage.py` 简化为只处理 fromelf 的 `--raw` 输入;
+- `README.md`、`AGENTS.md`、`docs/architecture.md`、`docs/porting.md`、
+  `keil/README.md`、`.gitignore`、`.gitattributes` 全部改为 Keil-only;
+- 验证:仓库仅保留 Keil 工程与源码;编译验证需在 Keil 环境完成。
+
 ### 2026-12-13 06 修复 Keil 链接脚本与重复源文件
 
 - `keil/*.sct`:栈区改为合法的「加载域 + 执行域」写法

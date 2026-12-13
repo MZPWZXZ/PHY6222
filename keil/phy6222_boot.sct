@@ -1,7 +1,7 @@
 ; *****************************************************************************
 ; PHY6222 Boot scatter file (Keil armlink)
 ;
-; Mirrors startup/phy6222_boot.ld:
+; Layout:
 ;   - main image starts at 0x1FFF1838 (RESET first);
 ;   - copy/jump helper at 0x1FFFF400 (survives APP load);
 ;   - stack at 0x1FFFF800, 2KB (UNINIT, not part of image).

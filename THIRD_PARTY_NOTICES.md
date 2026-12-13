@@ -17,17 +17,14 @@
   - `components/osal/**`、`components/ble/**`、`components/libraries/crc16`:
     OSAL/BLE 头文件(为后续扩展保留);
   - `misc/**`:跳转表、ROM 符号表等;
-  - `lib/*.lib`:原厂 ARMCC 预编译库(**仅作参考,GCC 构建不链接**)。
+  - `lib/*.lib`:原厂 ARMCC 预编译库(**当前未启用 BLE,未链接**)。
 - 裁剪说明:未包含 `example/`、`components/ethermind/`、`components/profiles/`
   等与本工程无关的大体积内容。
 
-### 对原厂代码的唯一改动
+### 修改情况
 
-| 文件 | 改动 | 原因 |
-| --- | --- | --- |
-| `components/driver/flash/flash.c` | `static void hal_cache_tag_flush(void)` → `void hal_cache_tag_flush(void)` | `flash.h` 已声明为非 static,GCC 报 "static declaration follows non-static declaration";ARMCC 容忍该写法 |
-
-除上表外,`third_party/phy62xx_sdk/components/driver/` 未做任何修改。
+`third_party/phy62xx_sdk/**` 与官方 SDK 3.1.1 **完全一致,未做任何修改**。
+本工程只通过 Keil 工程的宏定义、include 路径和链接选项进行配置。
 
 ## 2. ARM CMSIS Core(Cortex-M0)
 
@@ -39,5 +36,5 @@
 
 ## 3. 说明
 
-`port/` 下的 GCC 启动文件、ROM 符号脚本、构建脚本、BSP 与应用代码为本工程
-原创(除非另有说明),可自由修改。
+`keil/`、`port/`、`src/`、`boot/`、`shared/`、`tools/` 下的工程文件、
+启动文件、BSP 与应用代码为本工程原创(除非另有说明),可自由修改。

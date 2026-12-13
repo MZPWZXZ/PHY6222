@@ -2,7 +2,7 @@
 ; * @file     startup_phy6222.s
 ; * @brief    PHY6222 Keil (ARMCC) startup file
 ; *
-; * Equivalent to the GCC file port/phy6222_startup.S:
+; * Startup sequence:
 ; *   - vector table at image start (scatter: RESET +First at 0x1FFF1838);
 ; *   - [0] = initial MSP, [4] = Reset_Handler;
 ; *   - Reset_Handler jumps to C library __main, which copies RW data,
