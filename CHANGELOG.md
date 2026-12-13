@@ -2,6 +2,13 @@
 
 ## 2026-12-13
 
+### 2026-12-13 03 修复 build.bat
+
+- `build.bat` 改为纯 ASCII + CRLF:之前 UTF-8/LF 的批处理在 cmd 下会被
+  错误解析(`'cmake' not recognized`、路径变量错位);同时修正产物文件名
+  说明(`.bin`/`.hex`),清理分支改用 label 实现;
+- 验证:`build.bat clean` → `build.bat` 全流程通过,产物齐全。
+
 ### 2026-12-13 02 构建与镜像头加固
 
 - `CMakeLists.txt`:链接选项增加 `--no-warn-rwx-segments`,消除 Boot
