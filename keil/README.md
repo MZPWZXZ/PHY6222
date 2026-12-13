@@ -5,8 +5,8 @@
 
 | Target | 产物 | 说明 |
 | --- | --- | --- |
-| `Boot` | `Objects/phy6222_boot.axf` → `dist/phy6222_boot.hex` | 引导 + 串口 IAP |
-| `App`  | `Objects/phy6222_app.axf` → `dist/phy6222_app.bin/.hex` | 应用镜像(带 128B 头 + CRC32) |
+| `Boot` | `Objects/Boot/phy6222_boot.axf` → `dist/phy6222_boot.hex` | 引导 + 串口 IAP |
+| `App`  | `Objects/App/phy6222_app.axf` → `dist/phy6222_app.bin/.hex` | 应用镜像(带 128B 头 + CRC32) |
 
 两个 Target 共用同一套源码,只有链接脚本与源文件组合不同。
 
@@ -26,15 +26,15 @@
 2. 工具栏选择 Target:`Boot` 或 `App`;
 3. `Project → Build Target`(F7);
 4. 产物:
-   - `keil/Objects/*.axf`、`*.hex`;
+   - `keil/Objects/Boot/*`、`keil/Objects/App/*`(`.axf`、`.hex`);
    - `dist/phy6222_boot.hex`(Boot);
    - `dist/phy6222_app.bin` / `dist/phy6222_app.hex`(App)。
 
 App 的 post-build 依次执行:
 
 ```
-fromelf.exe --bin --output ".\Objects\phy6222_app_raw.bin" ".\Objects\phy6222_app.axf"
-python "..\tools\mkimage.py" --raw ".\Objects\phy6222_app_raw.bin" --out "..\dist\phy6222_app.bin" --hex "..\dist\phy6222_app.hex"
+fromelf.exe --bin --output ".\Objects\App\phy6222_app_raw.bin" ".\Objects\App\phy6222_app.axf"
+python "..\tools\mkimage.py" --raw ".\Objects\App\phy6222_app_raw.bin" --out "..\dist\phy6222_app.bin" --hex "..\dist\phy6222_app.hex"
 ```
 
 > 若系统里 Python 命令不是 `python`,请在
@@ -68,7 +68,7 @@ python "..\tools\mkimage.py" --raw ".\Objects\phy6222_app_raw.bin" --out "..\dis
 | --- | --- |
 | `Target uses ARM-Compiler 'Default Compiler Version 5' which is not available` | 安装 **Arm Compiler 5**(MDK 5.37 起需单独安装 Legacy Support),或在 Options→Target 手动选已安装的 v5 |
 | `Device 'ARMCM0' not found` | 安装 ARM.CMSIS Pack,或在 Options→Device 手动选 Cortex-M0 |
-| `error: #5: cannot open source input file "core_cm0.h"` | 检查 Include Paths 中 `..\third_party\cmsis\include` |
+| `error: #5: cannot open source input file "xxx.h"` | Include Paths 必须包含 `..\third_party\cmsis\include` 以及 **全部** `components\driver\<外设>` 目录(驱动会互相包含 `pwrmgr.h`、`log.h` 等) |
 | `L6218E: Undefined symbol clk_init / drv_disable_irq` | ROM 符号表没生效:确认 Linker→Misc 中为 `--symdefs=..\third_party\phy62xx_sdk\misc\bb_rom_sym_m0.txt`,且路径相对工程目录存在 |
 | 链接报 `boot_loader_area` 未放置 | 确认 `boot/boot_image.c` 参与 Boot 编译,且 `phy6222_boot.sct` 含 `* (boot_loader_area)` |
 | `A1159E: Non-ASCII character` 之类的汇编错误 | `port/keil/startup_phy6222.s` 与 `keil/*.sct` 的注释已改为纯 ASCII,若自行添加注释请保持英文 |

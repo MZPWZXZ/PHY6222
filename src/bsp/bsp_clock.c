@@ -25,7 +25,7 @@ void bsp_clock_init(void)
     hal_rtc_clock_config(BSP_32K_SEL);
 
     {
-        xflash_Ctx_t cfg = {0};
+        xflash_Ctx_t cfg;
         cfg.spif_ref_clk = SYS_CLK_RC_32M;
         cfg.rd_instr = XFRD_FCMD_READ_DUAL;
         hal_spif_cache_init(cfg);

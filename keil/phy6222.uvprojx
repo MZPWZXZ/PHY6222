@@ -1,10 +1,7 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<?xml version='1.0' encoding='utf-8'?>
 <Project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="project_projx.xsd">
-
   <SchemaVersion>2.1</SchemaVersion>
-
   <Header>### uVision Project, (C) Keil Software</Header>
-
   <Targets>
     <Target>
       <TargetName>Boot</TargetName>
@@ -19,28 +16,28 @@
           <PackID>ARM.CMSIS.5.8.0</PackID>
           <PackURL>http://www.keil.com/pack/</PackURL>
           <Cpu>IRAM(0x20000000,0x20000) IROM(0x00000000,0x40000) CPUTYPE("Cortex-M0") CLOCK(12000000) ESEL ELITTLE</Cpu>
-          <FlashUtilSpec></FlashUtilSpec>
-          <StartupFile></StartupFile>
+          <FlashUtilSpec />
+          <StartupFile />
           <FlashDriverDll>UL2CM3(-S0 -C0 -P0 -FD20000000 -FC1000 -FN1 -FF0NEW_DEVICE -FS00 -FL040000 -FP0($$Device:ARMCM0$Device\ARM\Flash\NEW_DEVICE.FLM))</FlashDriverDll>
           <DeviceId>0</DeviceId>
           <RegisterFile>$$Device:ARMCM0$Device\ARM\ARMCM0\Include\ARMCM0.h</RegisterFile>
-          <MemoryEnv></MemoryEnv>
-          <Cmp></Cmp>
-          <Asm></Asm>
-          <Linker></Linker>
-          <OHString></OHString>
-          <InfinionOptionDll></InfinionOptionDll>
-          <SLE66CMisc></SLE66CMisc>
-          <SLE66AMisc></SLE66AMisc>
-          <SLE66LinkerMisc></SLE66LinkerMisc>
+          <MemoryEnv />
+          <Cmp />
+          <Asm />
+          <Linker />
+          <OHString />
+          <InfinionOptionDll />
+          <SLE66CMisc />
+          <SLE66AMisc />
+          <SLE66LinkerMisc />
           <SFDFile>$$Device:ARMCM0$Device\ARM\SVD\ARMCM0.svd</SFDFile>
           <bCustSvd>0</bCustSvd>
           <UseEnv>0</UseEnv>
-          <BinPath></BinPath>
-          <IncludePath></IncludePath>
-          <LibPath></LibPath>
-          <RegisterFilePath></RegisterFilePath>
-          <DBRegisterFilePath></DBRegisterFilePath>
+          <BinPath />
+          <IncludePath />
+          <LibPath />
+          <RegisterFilePath />
+          <DBRegisterFilePath />
           <TargetStatus>
             <Error>0</Error>
             <ExitCodeStop>0</ExitCodeStop>
@@ -48,22 +45,22 @@
             <NotGenerated>0</NotGenerated>
             <InvalidFlash>1</InvalidFlash>
           </TargetStatus>
-          <OutputDirectory>.\Objects\\</OutputDirectory>
+          <OutputDirectory>.\Objects\Boot\\</OutputDirectory>
           <OutputName>phy6222_boot</OutputName>
           <CreateExecutable>1</CreateExecutable>
           <CreateLib>0</CreateLib>
           <CreateHexFile>1</CreateHexFile>
           <DebugInformation>1</DebugInformation>
           <BrowseInformation>1</BrowseInformation>
-          <ListingPath>.\Listings\\</ListingPath>
+          <ListingPath>.\Listings\Boot\\</ListingPath>
           <HexFormatSelection>1</HexFormatSelection>
           <Merge32K>0</Merge32K>
           <CreateBatchFile>0</CreateBatchFile>
           <BeforeCompile>
             <RunUserProg1>0</RunUserProg1>
             <RunUserProg2>0</RunUserProg2>
-            <UserProg1Name></UserProg1Name>
-            <UserProg2Name></UserProg2Name>
+            <UserProg1Name />
+            <UserProg2Name />
             <UserProg1Dos16Mode>0</UserProg1Dos16Mode>
             <UserProg2Dos16Mode>0</UserProg2Dos16Mode>
             <nStopU1X>0</nStopU1X>
@@ -72,8 +69,8 @@
           <BeforeMake>
             <RunUserProg1>0</RunUserProg1>
             <RunUserProg2>0</RunUserProg2>
-            <UserProg1Name></UserProg1Name>
-            <UserProg2Name></UserProg2Name>
+            <UserProg1Name />
+            <UserProg2Name />
             <UserProg1Dos16Mode>0</UserProg1Dos16Mode>
             <UserProg2Dos16Mode>0</UserProg2Dos16Mode>
             <nStopB1X>0</nStopB1X>
@@ -82,15 +79,15 @@
           <AfterMake>
             <RunUserProg1>1</RunUserProg1>
             <RunUserProg2>0</RunUserProg2>
-            <UserProg1Name>fromelf.exe --i32combined --output "..\dist\phy6222_boot.hex" ".\Objects\phy6222_boot.axf"</UserProg1Name>
-            <UserProg2Name></UserProg2Name>
+            <UserProg1Name>fromelf.exe --i32combined --output "..\dist\phy6222_boot.hex" ".\Objects\Boot\phy6222_boot.axf"</UserProg1Name>
+            <UserProg2Name />
             <UserProg1Dos16Mode>0</UserProg1Dos16Mode>
             <UserProg2Dos16Mode>0</UserProg2Dos16Mode>
             <nStopA1X>0</nStopA1X>
             <nStopA2X>0</nStopA2X>
           </AfterMake>
           <SelectedForBatchBuild>0</SelectedForBatchBuild>
-          <SVCSIdString></SVCSIdString>
+          <SVCSIdString />
         </TargetCommonOption>
         <CommonProperty>
           <UseCPPCompiler>0</UseCPPCompiler>
@@ -104,8 +101,8 @@
           <AssembleAssemblyFile>0</AssembleAssemblyFile>
           <PublicsOnly>0</PublicsOnly>
           <StopOnExitCode>3</StopOnExitCode>
-          <CustomArgument></CustomArgument>
-          <IncludeLibraryModules></IncludeLibraryModules>
+          <CustomArgument />
+          <IncludeLibraryModules />
           <ComprImg>1</ComprImg>
         </CommonProperty>
         <DllOption>
@@ -140,9 +137,9 @@
           <Flash2>BIN\UL2CM3.DLL</Flash2>
           <Flash3>"" ()</Flash3>
           <Flash4>.\ram.ini</Flash4>
-          <pFcarmOut></pFcarmOut>
-          <pFcarmGrp></pFcarmGrp>
-          <pFcArmRoot></pFcArmRoot>
+          <pFcarmOut />
+          <pFcarmGrp />
+          <pFcArmRoot />
           <FcArmLst>0</FcArmLst>
         </Utilities>
         <TargetArmAds>
@@ -175,7 +172,7 @@
             <RvctClst>0</RvctClst>
             <GenPPlst>0</GenPPlst>
             <AdsCpuType>"Cortex-M0"</AdsCpuType>
-            <RvctDeviceName></RvctDeviceName>
+            <RvctDeviceName />
             <mOS>0</mOS>
             <uocRom>0</uocRom>
             <uocRam>0</uocRam>
@@ -310,7 +307,7 @@
                 <Size>0x0</Size>
               </OCR_RVCT10>
             </OnChipMemories>
-            <RvctStartVector></RvctStartVector>
+            <RvctStartVector />
           </ArmAdsMisc>
           <Cads>
             <interw>1</interw>
@@ -337,10 +334,10 @@
             <v6WtE>0</v6WtE>
             <v6Rtti>0</v6Rtti>
             <VariousControls>
-              <MiscControls></MiscControls>
+              <MiscControls />
               <Define>PHY_MCU_TYPE=MCU_BUMBEE_M0 CFG_SLEEP_MODE=PWR_MODE_NO_SLEEP DEBUG_INFO=0 ARMCM0</Define>
-              <Undefine></Undefine>
-              <IncludePath>..\config;..\shared;..\src;..\src\bsp;..\src\app;..\boot;..\port;..\third_party\cmsis\include;..\third_party\phy62xx_sdk\components\inc;..\third_party\phy62xx_sdk\components\arch\cm0;..\third_party\phy62xx_sdk\components\ble\include;..\third_party\phy62xx_sdk\components\ble\hci;..\third_party\phy62xx_sdk\components\ble\host;..\third_party\phy62xx_sdk\components\ble\controller;..\third_party\phy62xx_sdk\components\osal\include;..\third_party\phy62xx_sdk\components\libraries\crc16;..\third_party\phy62xx_sdk\misc;..\third_party\phy62xx_sdk\components\driver\gpio;..\third_party\phy62xx_sdk\components\driver\uart;..\third_party\phy62xx_sdk\components\driver\clock;..\third_party\phy62xx_sdk\components\driver\flash;..\third_party\phy62xx_sdk\components\driver\timer;..\third_party\phy62xx_sdk\components\driver\watchdog</IncludePath>
+              <Undefine />
+              <IncludePath>..\config;..\shared;..\src;..\src\bsp;..\src\app;..\boot;..\port;..\third_party\cmsis\include;..\third_party\phy62xx_sdk\components\inc;..\third_party\phy62xx_sdk\components\arch\cm0;..\third_party\phy62xx_sdk\components\ble\include;..\third_party\phy62xx_sdk\components\ble\hci;..\third_party\phy62xx_sdk\components\ble\host;..\third_party\phy62xx_sdk\components\ble\controller;..\third_party\phy62xx_sdk\components\osal\include;..\third_party\phy62xx_sdk\components\libraries\crc16;..\third_party\phy62xx_sdk\misc;..\third_party\phy62xx_sdk\components\driver\adc;..\third_party\phy62xx_sdk\components\driver\bsp_button;..\third_party\phy62xx_sdk\components\driver\clock;..\third_party\phy62xx_sdk\components\driver\dma;..\third_party\phy62xx_sdk\components\driver\flash;..\third_party\phy62xx_sdk\components\driver\gpio;..\third_party\phy62xx_sdk\components\driver\i2c;..\third_party\phy62xx_sdk\components\driver\key;..\third_party\phy62xx_sdk\components\driver\kscan;..\third_party\phy62xx_sdk\components\driver\led_light;..\third_party\phy62xx_sdk\components\driver\log;..\third_party\phy62xx_sdk\components\driver\pwm;..\third_party\phy62xx_sdk\components\driver\pwrmgr;..\third_party\phy62xx_sdk\components\driver\qdec;..\third_party\phy62xx_sdk\components\driver\spi;..\third_party\phy62xx_sdk\components\driver\spiflash;..\third_party\phy62xx_sdk\components\driver\timer;..\third_party\phy62xx_sdk\components\driver\uart;..\third_party\phy62xx_sdk\components\driver\voice;..\third_party\phy62xx_sdk\components\driver\watchdog</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -355,10 +352,10 @@
             <useXO>0</useXO>
             <ClangAsOpt>1</ClangAsOpt>
             <VariousControls>
-              <MiscControls></MiscControls>
-              <Define></Define>
-              <Undefine></Undefine>
-              <IncludePath></IncludePath>
+              <MiscControls />
+              <Define />
+              <Undefine />
+              <IncludePath />
             </VariousControls>
           </Aads>
           <LDads>
@@ -370,13 +367,13 @@
             <useFile>0</useFile>
             <TextAddressRange>0</TextAddressRange>
             <DataAddressRange>0</DataAddressRange>
-            <pXoBase></pXoBase>
+            <pXoBase />
             <ScatterFile>.\phy6222_boot.sct</ScatterFile>
-            <IncludeLibs></IncludeLibs>
-            <IncludeLibsPath></IncludeLibsPath>
+            <IncludeLibs />
+            <IncludeLibsPath />
             <Misc>--symdefs=..\third_party\phy62xx_sdk\misc\bb_rom_sym_m0.txt</Misc>
-            <LinkerInputFile></LinkerInputFile>
-            <DisabledWarnings></DisabledWarnings>
+            <LinkerInputFile />
+            <DisabledWarnings />
           </LDads>
         </TargetArmAds>
       </TargetOption>
@@ -486,21 +483,6 @@
             </File>
           </Files>
         </Group>
-        <Group>
-          <GroupName>app</GroupName>
-          <Files>
-            <File>
-              <FileName>main.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\src\main.c</FilePath>
-            </File>
-            <File>
-              <FileName>app_demo.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\src\app\app_demo.c</FilePath>
-            </File>
-          </Files>
-        </Group>
       </Groups>
     </Target>
     <Target>
@@ -515,28 +497,28 @@
           <PackID>ARM.CMSIS.5.8.0</PackID>
           <PackURL>http://www.keil.com/pack/</PackURL>
           <Cpu>IRAM(0x20000000,0x20000) IROM(0x00000000,0x40000) CPUTYPE("Cortex-M0") CLOCK(12000000) ESEL ELITTLE</Cpu>
-          <FlashUtilSpec></FlashUtilSpec>
-          <StartupFile></StartupFile>
+          <FlashUtilSpec />
+          <StartupFile />
           <FlashDriverDll>UL2CM3(-S0 -C0 -P0 -FD20000000 -FC1000 -FN1 -FF0NEW_DEVICE -FS00 -FL040000 -FP0($$Device:ARMCM0$Device\ARM\Flash\NEW_DEVICE.FLM))</FlashDriverDll>
           <DeviceId>0</DeviceId>
           <RegisterFile>$$Device:ARMCM0$Device\ARM\ARMCM0\Include\ARMCM0.h</RegisterFile>
-          <MemoryEnv></MemoryEnv>
-          <Cmp></Cmp>
-          <Asm></Asm>
-          <Linker></Linker>
-          <OHString></OHString>
-          <InfinionOptionDll></InfinionOptionDll>
-          <SLE66CMisc></SLE66CMisc>
-          <SLE66AMisc></SLE66AMisc>
-          <SLE66LinkerMisc></SLE66LinkerMisc>
+          <MemoryEnv />
+          <Cmp />
+          <Asm />
+          <Linker />
+          <OHString />
+          <InfinionOptionDll />
+          <SLE66CMisc />
+          <SLE66AMisc />
+          <SLE66LinkerMisc />
           <SFDFile>$$Device:ARMCM0$Device\ARM\SVD\ARMCM0.svd</SFDFile>
           <bCustSvd>0</bCustSvd>
           <UseEnv>0</UseEnv>
-          <BinPath></BinPath>
-          <IncludePath></IncludePath>
-          <LibPath></LibPath>
-          <RegisterFilePath></RegisterFilePath>
-          <DBRegisterFilePath></DBRegisterFilePath>
+          <BinPath />
+          <IncludePath />
+          <LibPath />
+          <RegisterFilePath />
+          <DBRegisterFilePath />
           <TargetStatus>
             <Error>0</Error>
             <ExitCodeStop>0</ExitCodeStop>
@@ -544,22 +526,22 @@
             <NotGenerated>0</NotGenerated>
             <InvalidFlash>1</InvalidFlash>
           </TargetStatus>
-          <OutputDirectory>.\Objects\\</OutputDirectory>
+          <OutputDirectory>.\Objects\App\\</OutputDirectory>
           <OutputName>phy6222_app</OutputName>
           <CreateExecutable>1</CreateExecutable>
           <CreateLib>0</CreateLib>
           <CreateHexFile>1</CreateHexFile>
           <DebugInformation>1</DebugInformation>
           <BrowseInformation>1</BrowseInformation>
-          <ListingPath>.\Listings\\</ListingPath>
+          <ListingPath>.\Listings\App\\</ListingPath>
           <HexFormatSelection>1</HexFormatSelection>
           <Merge32K>0</Merge32K>
           <CreateBatchFile>0</CreateBatchFile>
           <BeforeCompile>
             <RunUserProg1>0</RunUserProg1>
             <RunUserProg2>0</RunUserProg2>
-            <UserProg1Name></UserProg1Name>
-            <UserProg2Name></UserProg2Name>
+            <UserProg1Name />
+            <UserProg2Name />
             <UserProg1Dos16Mode>0</UserProg1Dos16Mode>
             <UserProg2Dos16Mode>0</UserProg2Dos16Mode>
             <nStopU1X>0</nStopU1X>
@@ -568,8 +550,8 @@
           <BeforeMake>
             <RunUserProg1>0</RunUserProg1>
             <RunUserProg2>0</RunUserProg2>
-            <UserProg1Name></UserProg1Name>
-            <UserProg2Name></UserProg2Name>
+            <UserProg1Name />
+            <UserProg2Name />
             <UserProg1Dos16Mode>0</UserProg1Dos16Mode>
             <UserProg2Dos16Mode>0</UserProg2Dos16Mode>
             <nStopB1X>0</nStopB1X>
@@ -578,15 +560,15 @@
           <AfterMake>
             <RunUserProg1>1</RunUserProg1>
             <RunUserProg2>1</RunUserProg2>
-            <UserProg1Name>fromelf.exe --bin --output ".\Objects\phy6222_app_raw.bin" ".\Objects\phy6222_app.axf"</UserProg1Name>
-            <UserProg2Name>python "..\tools\mkimage.py" --raw ".\Objects\phy6222_app_raw.bin" --out "..\dist\phy6222_app.bin" --hex "..\dist\phy6222_app.hex"</UserProg2Name>
+            <UserProg1Name>fromelf.exe --bin --output ".\Objects\App\phy6222_app_raw.bin" ".\Objects\App\phy6222_app.axf"</UserProg1Name>
+            <UserProg2Name>python "..\tools\mkimage.py" --raw ".\Objects\App\phy6222_app_raw.bin" --out "..\dist\phy6222_app.bin" --hex "..\dist\phy6222_app.hex"</UserProg2Name>
             <UserProg1Dos16Mode>0</UserProg1Dos16Mode>
             <UserProg2Dos16Mode>0</UserProg2Dos16Mode>
             <nStopA1X>0</nStopA1X>
             <nStopA2X>0</nStopA2X>
           </AfterMake>
           <SelectedForBatchBuild>0</SelectedForBatchBuild>
-          <SVCSIdString></SVCSIdString>
+          <SVCSIdString />
         </TargetCommonOption>
         <CommonProperty>
           <UseCPPCompiler>0</UseCPPCompiler>
@@ -600,8 +582,8 @@
           <AssembleAssemblyFile>0</AssembleAssemblyFile>
           <PublicsOnly>0</PublicsOnly>
           <StopOnExitCode>3</StopOnExitCode>
-          <CustomArgument></CustomArgument>
-          <IncludeLibraryModules></IncludeLibraryModules>
+          <CustomArgument />
+          <IncludeLibraryModules />
           <ComprImg>1</ComprImg>
         </CommonProperty>
         <DllOption>
@@ -636,9 +618,9 @@
           <Flash2>BIN\UL2CM3.DLL</Flash2>
           <Flash3>"" ()</Flash3>
           <Flash4>.\ram.ini</Flash4>
-          <pFcarmOut></pFcarmOut>
-          <pFcarmGrp></pFcarmGrp>
-          <pFcArmRoot></pFcArmRoot>
+          <pFcarmOut />
+          <pFcarmGrp />
+          <pFcArmRoot />
           <FcArmLst>0</FcArmLst>
         </Utilities>
         <TargetArmAds>
@@ -671,7 +653,7 @@
             <RvctClst>0</RvctClst>
             <GenPPlst>0</GenPPlst>
             <AdsCpuType>"Cortex-M0"</AdsCpuType>
-            <RvctDeviceName></RvctDeviceName>
+            <RvctDeviceName />
             <mOS>0</mOS>
             <uocRom>0</uocRom>
             <uocRam>0</uocRam>
@@ -806,7 +788,7 @@
                 <Size>0x0</Size>
               </OCR_RVCT10>
             </OnChipMemories>
-            <RvctStartVector></RvctStartVector>
+            <RvctStartVector />
           </ArmAdsMisc>
           <Cads>
             <interw>1</interw>
@@ -833,10 +815,10 @@
             <v6WtE>0</v6WtE>
             <v6Rtti>0</v6Rtti>
             <VariousControls>
-              <MiscControls></MiscControls>
+              <MiscControls />
               <Define>PHY_MCU_TYPE=MCU_BUMBEE_M0 CFG_SLEEP_MODE=PWR_MODE_NO_SLEEP DEBUG_INFO=0 ARMCM0</Define>
-              <Undefine></Undefine>
-              <IncludePath>..\config;..\shared;..\src;..\src\bsp;..\src\app;..\boot;..\port;..\third_party\cmsis\include;..\third_party\phy62xx_sdk\components\inc;..\third_party\phy62xx_sdk\components\arch\cm0;..\third_party\phy62xx_sdk\components\ble\include;..\third_party\phy62xx_sdk\components\ble\hci;..\third_party\phy62xx_sdk\components\ble\host;..\third_party\phy62xx_sdk\components\ble\controller;..\third_party\phy62xx_sdk\components\osal\include;..\third_party\phy62xx_sdk\components\libraries\crc16;..\third_party\phy62xx_sdk\misc;..\third_party\phy62xx_sdk\components\driver\gpio;..\third_party\phy62xx_sdk\components\driver\uart;..\third_party\phy62xx_sdk\components\driver\clock;..\third_party\phy62xx_sdk\components\driver\flash;..\third_party\phy62xx_sdk\components\driver\timer;..\third_party\phy62xx_sdk\components\driver\watchdog</IncludePath>
+              <Undefine />
+              <IncludePath>..\config;..\shared;..\src;..\src\bsp;..\src\app;..\boot;..\port;..\third_party\cmsis\include;..\third_party\phy62xx_sdk\components\inc;..\third_party\phy62xx_sdk\components\arch\cm0;..\third_party\phy62xx_sdk\components\ble\include;..\third_party\phy62xx_sdk\components\ble\hci;..\third_party\phy62xx_sdk\components\ble\host;..\third_party\phy62xx_sdk\components\ble\controller;..\third_party\phy62xx_sdk\components\osal\include;..\third_party\phy62xx_sdk\components\libraries\crc16;..\third_party\phy62xx_sdk\misc;..\third_party\phy62xx_sdk\components\driver\adc;..\third_party\phy62xx_sdk\components\driver\bsp_button;..\third_party\phy62xx_sdk\components\driver\clock;..\third_party\phy62xx_sdk\components\driver\dma;..\third_party\phy62xx_sdk\components\driver\flash;..\third_party\phy62xx_sdk\components\driver\gpio;..\third_party\phy62xx_sdk\components\driver\i2c;..\third_party\phy62xx_sdk\components\driver\key;..\third_party\phy62xx_sdk\components\driver\kscan;..\third_party\phy62xx_sdk\components\driver\led_light;..\third_party\phy62xx_sdk\components\driver\log;..\third_party\phy62xx_sdk\components\driver\pwm;..\third_party\phy62xx_sdk\components\driver\pwrmgr;..\third_party\phy62xx_sdk\components\driver\qdec;..\third_party\phy62xx_sdk\components\driver\spi;..\third_party\phy62xx_sdk\components\driver\spiflash;..\third_party\phy62xx_sdk\components\driver\timer;..\third_party\phy62xx_sdk\components\driver\uart;..\third_party\phy62xx_sdk\components\driver\voice;..\third_party\phy62xx_sdk\components\driver\watchdog</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -851,10 +833,10 @@
             <useXO>0</useXO>
             <ClangAsOpt>1</ClangAsOpt>
             <VariousControls>
-              <MiscControls></MiscControls>
-              <Define></Define>
-              <Undefine></Undefine>
-              <IncludePath></IncludePath>
+              <MiscControls />
+              <Define />
+              <Undefine />
+              <IncludePath />
             </VariousControls>
           </Aads>
           <LDads>
@@ -866,13 +848,13 @@
             <useFile>0</useFile>
             <TextAddressRange>0</TextAddressRange>
             <DataAddressRange>0</DataAddressRange>
-            <pXoBase></pXoBase>
+            <pXoBase />
             <ScatterFile>.\phy6222_app.sct</ScatterFile>
-            <IncludeLibs></IncludeLibs>
-            <IncludeLibsPath></IncludeLibsPath>
+            <IncludeLibs />
+            <IncludeLibsPath />
             <Misc>--symdefs=..\third_party\phy62xx_sdk\misc\bb_rom_sym_m0.txt</Misc>
-            <LinkerInputFile></LinkerInputFile>
-            <DisabledWarnings></DisabledWarnings>
+            <LinkerInputFile />
+            <DisabledWarnings />
           </LDads>
         </TargetArmAds>
       </TargetOption>
@@ -884,26 +866,6 @@
               <FileName>startup_phy6222.s</FileName>
               <FileType>2</FileType>
               <FilePath>..\port\keil\startup_phy6222.s</FilePath>
-            </File>
-          </Files>
-        </Group>
-        <Group>
-          <GroupName>boot</GroupName>
-          <Files>
-            <File>
-              <FileName>main.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\boot\main.c</FilePath>
-            </File>
-            <File>
-              <FileName>boot_image.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\boot\boot_image.c</FilePath>
-            </File>
-            <File>
-              <FileName>boot_iap.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\boot\boot_iap.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -1000,11 +962,9 @@
       </Groups>
     </Target>
   </Targets>
-
   <RTE>
-    <apis/>
-    <components/>
-    <files/>
+    <apis />
+    <components />
+    <files />
   </RTE>
-
 </Project>
