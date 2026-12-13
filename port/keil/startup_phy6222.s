@@ -1,37 +1,38 @@
 ;/**************************************************************************//**
 ; * @file     startup_phy6222.s
-; * @brief    PHY6222 Keil(ARMCC)启动文件
+; * @brief    PHY6222 Keil (ARMCC) startup file
 ; *
-; * 与 GCC 版 port/phy6222_startup.S 等价:
-; *   - 向量表放在镜像起始( scatter 中 RESET +First,地址 0x1FFF1838);
-; *   - [0] = 初始 MSP,[4] = Reset_Handler;
-; *   - Reset_Handler 交给 C 库的 __main 完成 RW/ZI 初始化后进入 main()。
+; * Equivalent to the GCC file port/phy6222_startup.S:
+; *   - vector table at image start (scatter: RESET +First at 0x1FFF1838);
+; *   - [0] = initial MSP, [4] = Reset_Handler;
+; *   - Reset_Handler jumps to C library __main, which copies RW data,
+; *     zeroes ZI and calls main().
 ; *
-; * PHY6222(Cortex-M0)没有 VTOR,异常向量固定来自 ROM,应用中断通过
-; * ROM 跳转表(0x1FFF0000)分发,因此这里不设置 VTOR。
+; * PHY6222 (Cortex-M0) has no VTOR: exceptions are taken from ROM and
+; * application interrupts are dispatched through the ROM jump table at
+; * 0x1FFF0000, so VTOR is intentionally not configured here.
+; *
+; * NOTE: comments are ASCII only, armasm does not accept UTF-8 reliably.
 ; ******************************************************************************/
 
         PRESERVE8
         THUMB
 
-; <h> Stack Configuration
-;   <o> Stack Size (in Bytes) <0x0-0xFFFFFFFF:8>
-; </h>
+; Stack configuration
 Stack_Size      EQU     0x00000800
 
                 AREA    STACK, NOINIT, READWRITE, ALIGN=3
 Stack_Mem       SPACE   Stack_Size
 __initial_sp
 
-; <h> Vector Table
-; </h>
+; Vector table (16 core + 32 IRQ entries)
                 AREA    RESET, DATA, READONLY
                 EXPORT  __Vectors
                 EXPORT  __Vectors_End
                 EXPORT  __Vectors_Size
 
-__Vectors       DCD     __initial_sp            ; 0x00 初始 MSP
-                DCD     Reset_Handler           ; 0x04 复位入口
+__Vectors       DCD     __initial_sp            ; 0x00 initial MSP
+                DCD     Reset_Handler           ; 0x04 reset entry
                 DCD     NMI_Handler
                 DCD     HardFault_Handler
                 DCD     0
@@ -46,7 +47,7 @@ __Vectors       DCD     __initial_sp            ; 0x00 初始 MSP
                 DCD     0
                 DCD     0
                 DCD     0
-                ; IRQ 0..31:由 ROM 跳转表分发,这里占位
+                ; IRQ 0..31: dispatched by the ROM jump table
                 DCD     Default_Handler
                 DCD     Default_Handler
                 DCD     Default_Handler

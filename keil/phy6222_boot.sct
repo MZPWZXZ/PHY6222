@@ -1,13 +1,14 @@
 ; *****************************************************************************
-; PHY6222 Boot 分散加载文件(Keil armlink)
+; PHY6222 Boot scatter file (Keil armlink)
 ;
-; 与 startup/phy6222_boot.ld 对应:
-;   - 主体镜像 0x1FFF1838 起(向量表 RESET 放在最前);
-;   - 搬运/跳转代码 0x1FFFF400(APP 装载后仍有效);
-;   - 栈 0x1FFFF800 起 2KB(UNINIT,不占镜像)。
+; Mirrors startup/phy6222_boot.ld:
+;   - main image starts at 0x1FFF1838 (RESET first);
+;   - copy/jump helper at 0x1FFFF400 (survives APP load);
+;   - stack at 0x1FFFF800, 2KB (UNINIT, not part of image).
 ;
-; 说明:两个加载域都是"加载地址 = 运行地址",由 ROM 下载工具负责
-; 把 SRAM 段落到 Flash 并生成 0x11002000 引导信息。
+; Both load regions use load address == execution address; the vendor
+; download tool stores SRAM segments in flash and writes the ROM boot
+; info at 0x11002000.
 ; *****************************************************************************
 LR_BOOT 0x1FFF1838 0x0000DBC8 {
   ER_BOOT 0x1FFF1838 0x0000DBC8 {

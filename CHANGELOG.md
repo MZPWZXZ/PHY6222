@@ -2,6 +2,17 @@
 
 ## 2026-12-13
 
+### 2026-12-13 05 Keil 工程健壮性修正
+
+- `keil/phy6222.uvprojx`:Linker Misc 由裸路径改为显式
+  `--symdefs=...bb_rom_sym_m0.txt`,避免 ROM 绝对符号未被引入导致
+  `clk_init`/`drv_disable_irq` 未定义;两 Target 同步修改;
+- `port/keil/startup_phy6222.s`、`keil/*.sct`:注释改为纯 ASCII,
+  避免 armasm/armlink 对 UTF-8 注释的兼容性问题;
+- `keil/README.md`:补充 AC5 未安装、symdefs 未生效、汇编非 ASCII 等
+  常见报错的处理方法;
+- GCC 构建不受影响(未改源码/链接脚本),沿用 2026-12-13 04 的验证结果。
+
 ### 2026-12-13 04 增加 Keil(MDK)工程
 
 - 新增 `keil/phy6222.uvprojx`(Boot / App 双 Target)、
