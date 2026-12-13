@@ -26,3 +26,6 @@ __pycache__/
 .idea/
 *.swp
 *~
+
+# uVision 自动恢复的旧合并工程(已废弃)
+keil/phy6222.uvprojx
