@@ -446,6 +446,11 @@
               <FileType>1</FileType>
               <FilePath>..\port\pwrmgr_stub.c</FilePath>
             </File>
+            <File>
+              <FileName>rom_globals.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\port\rom_globals.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
@@ -481,9 +486,19 @@
               <FileType>1</FileType>
               <FilePath>..\third_party\phy62xx_sdk\components\driver\watchdog\watchdog.c</FilePath>
             </File>
+            <File>
+              <FileName>rf.lib</FileName>
+              <FileType>4</FileType>
+              <FilePath>..\third_party\phy62xx_sdk\lib\rf.lib</FilePath>
+            </File>
           </Files>
         </Group>
       </Groups>
     </Target>
   </Targets>
+  <RTE>
+    <apis />
+    <components />
+    <files />
+  </RTE>
 </Project>

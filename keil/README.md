@@ -56,8 +56,8 @@ python "..\tools\mkimage.py" --raw ".\Objects\App\phy6222_app_raw.bin" --out "..
 | `boot` | `boot/main.c`、`boot_image.c`、`boot_iap.c` | — |
 | `app` | — | `src/main.c`、`src/app/app_demo.c` |
 | `bsp` | `src/bsp/*.c` | 同左 |
-| `shared` | `shared/crc32.c`、`port/pwrmgr_stub.c` | 同左 |
-| `driver` | gpio/uart/clock/flash/timer/watchdog | 同左 |
+| `shared` | `shared/crc32.c`、`port/pwrmgr_stub.c`、`port/rom_globals.c` | 同左 |
+| `driver` | gpio/uart/clock/flash/timer/watchdog + `lib/rf.lib` | 同左 |
 
 Include Paths 包含全部 20 个原厂驱动目录(驱动之间会互相包含
 `pwrmgr.h`、`log.h` 等)。

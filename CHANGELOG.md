@@ -2,6 +2,17 @@
 
 ## 2026-12-13
 
+### 2026-12-13 09 修复 Boot 链接缺失符号
+
+- `port/keil/startup_phy6222.s`:`EXPORT __initial_sp`,解决 MicroLIB
+  `entry2.o` 的 `L6218E: Undefined symbol __initial_sp`;
+- 新增 `port/rom_globals.c`:提供 `g_clk32K_config`、`s_config_swClk1`
+  (原厂示例定义在 main.c,本工程不在 main 里重复定义);
+- 两个工程加入 `third_party/phy62xx_sdk/lib/rf.lib`,解决 `flash.c` 引用
+  的 `chip_id_one_bit_hot_convter` 未定义;
+- 更新 `docs/porting.md`、`keil/README.md`、`THIRD_PARTY_NOTICES.md` 的
+  库/全局变量说明。
+
 ### 2026-12-13 08 拆分为两个独立 Keil 工程
 
 - 现象:Boot 工程里仍出现 `src/main.c` / `app_demo.c`,链接报

@@ -21,6 +21,7 @@
 | `config/` | `system_ARMCM0.h`(设备头占位) | 自研 |
 | `port/keil/` | ARMCC 启动文件 | 自研 |
 | `port/pwrmgr_stub.c` | 低功耗最小实现(不睡眠) | 自研 |
+| `port/rom_globals.c` | 驱动依赖的全局变量(`g_clk32K_config` 等) | 自研 |
 | `shared/` | Flash 分区、镜像头、CRC32 | 自研 |
 | `boot/` | Boot 逻辑 | 自研 |
 | `src/bsp/` | 板级支持包 | 自研 |
@@ -32,7 +33,10 @@
 | --- | --- |
 | `driver/pwrmgr/pwrmgr.c` | 本工程不进入睡眠,由 `port/pwrmgr_stub.c` 提供空实现 |
 | `driver/log/my_printf.c` | `DEBUG_INFO=0`,日志宏展开为空,不需要 |
-| `lib/rf.lib`、`lib/ble_host.lib` | 未启用 BLE;需要时按第 5 节加入 |
+| `lib/ble_host.lib` | 未启用 BLE;需要时按第 5 节加入 |
+
+`lib/rf.lib` **已加入工程**:`flash.c` 用到的 `chip_id_one_bit_hot_convter()`
+由它提供。加 BLE 时再追加 `ble_host.lib` 与 `jump_table.c`。
 
 ## 2. 分散加载(Scatter)
 

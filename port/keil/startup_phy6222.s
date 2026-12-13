@@ -23,6 +23,7 @@ Stack_Size      EQU     0x00000800
 
                 AREA    STACK, NOINIT, READWRITE, ALIGN=3
 Stack_Mem       SPACE   Stack_Size
+                EXPORT  __initial_sp
 __initial_sp
 
 ; Vector table (16 core + 32 IRQ entries)
