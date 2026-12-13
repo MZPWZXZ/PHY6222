@@ -31,16 +31,15 @@ src/app/  →  src/bsp/  →  third_party/phy62xx_sdk/components/driver/
 ## 3. 构建与验证
 
 ```
-Keil MDK 5 打开 keil/phy6222.uvprojx
-  Target "Boot" → Build → dist/phy6222_boot.hex
-  Target "App"  → Build → dist/phy6222_app.bin/.hex
+Keil MDK 5 打开 keil/phy6222_boot.uvprojx → Build → dist/phy6222_boot.hex
+Keil MDK 5 打开 keil/phy6222_app.uvprojx  → Build → dist/phy6222_app.bin/.hex
 ```
 
 要求:ARM Compiler 5、ARM.CMSIS Pack、Python 3(App 的 post-build)。
 
 **"测试通过"的定义**(开发期无硬件,以编译级验证为准):
 
-1. 两个 Target 编译链接零错误、零警告;
+1. 两个工程(Boot / App)编译链接零错误、零警告;
 2. `keil/Objects/Boot/phy6222_boot.map`、`keil/Objects/App/phy6222_app.map`
    中 SRAM 占用 ≤ 55KB(0x1FFF1838~0x1FFFF400),
    `.boot_loader` ≤ 1KB,`.sct` 的 `ER_STACK` 未被占用;

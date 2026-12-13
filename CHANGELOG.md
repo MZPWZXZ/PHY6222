@@ -2,6 +2,18 @@
 
 ## 2026-12-13
 
+### 2026-12-13 08 拆分为两个独立 Keil 工程
+
+- 现象:Boot 工程里仍出现 `src/main.c` / `app_demo.c`,链接报
+  `L6200E: Symbol main multiply defined`;原因是 uVision 保存多 Target
+  工程时会把同名源文件组合并到各 Target;
+- 处理:拆成 `keil/phy6222_boot.uvprojx`(5 组/16 文件)与
+  `keil/phy6222_app.uvprojx`(5 组/15 文件),各自独立输出目录与
+  post-build;删除原合并工程 `phy6222.uvprojx`;
+- `keil/README.md`、`README.md`、`AGENTS.md`、`docs/architecture.md`
+  同步改为"两个工程"的用法;
+- 验证:两个工程文件结构校验通过(路径无缺失、无重复文件)。
+
 ### 2026-12-13 07 移除 GCC 构建,只保留 Keil
 
 - 删除 GCC/CMake 相关文件:`CMakeLists.txt`、`build.bat`、`cmake/`、

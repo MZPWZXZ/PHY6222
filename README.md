@@ -31,7 +31,8 @@
 
 ```
 ├── keil/                     Keil 工程(.uvprojx)与两份 scatter 文件
-│   ├── phy6222.uvprojx       Boot / App 两个 Target
+│   ├── phy6222_boot.uvprojx  Boot 工程
+│   ├── phy6222_app.uvprojx   App 工程
 │   ├── phy6222_boot.sct
 │   ├── phy6222_app.sct
 │   └── README.md             Keil 使用说明与 FAQ
@@ -63,10 +64,9 @@
 
 步骤:
 
-1. 打开 [keil/phy6222.uvprojx](keil/phy6222.uvprojx);
-2. Target 选 `Boot` → `Project → Build Target`(F7);
-3. Target 选 `App` → Build;
-4. 产物:
+1. 打开 [keil/phy6222_boot.uvprojx](keil/phy6222_boot.uvprojx) → `Project → Build Target`(F7);
+2. 打开 [keil/phy6222_app.uvprojx](keil/phy6222_app.uvprojx) → Build;
+3. 产物:
 
 | 文件 | 用途 |
 | --- | --- |

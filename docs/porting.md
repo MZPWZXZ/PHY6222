@@ -1,15 +1,16 @@
 # 工程结构与移植说明(Keil)
 
 本工程使用 **Keil MDK 5 + ARM Compiler 5(AC5)** 构建,不用 GCC/CMake。
-`keil/phy6222.uvprojx` 里有两个 Target,共用同一份源码:
+仓库提供两个独立工程,共用同一份源码:
 
-| Target | 输出 | 说明 |
+| 工程 | 输出 | 说明 |
 | --- | --- | --- |
-| `Boot` | `dist/phy6222_boot.hex` | 校验/搬运 APP + 串口 IAP |
-| `App`  | `dist/phy6222_app.bin/.hex` | 应用镜像(128B 头 + CRC32) |
+| `keil/phy6222_boot.uvprojx` | `dist/phy6222_boot.hex` | 校验/搬运 APP + 串口 IAP |
+| `keil/phy6222_app.uvprojx`  | `dist/phy6222_app.bin/.hex` | 应用镜像(128B 头 + CRC32) |
 
-两个 Target 的差异只有三处:**源码组**(boot/ vs app/)、**scatter 文件**、
-**post-build 命令**。
+两个工程的差异只有三处:**源码组**(boot/ vs app/)、**scatter 文件**、
+**post-build 命令**;拆成两个工程是为了避免 uVision 在多 Target 工程中
+合并同名源文件组。
 
 ## 1. 源码组织
 

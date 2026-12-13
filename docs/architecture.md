@@ -77,10 +77,10 @@ BSP 把这些参数固化成 `board.h` 中的板级定义,并提供语义化接�
 
 ## 3. 构建目标
 
-| Target | 分散加载文件 | 说明 |
+| 工程 | 分散加载文件 | 说明 |
 | --- | --- | --- |
-| `Boot` | `keil/phy6222_boot.sct` | 主体 + 0x1FFFF400 搬运代码 |
-| `App`  | `keil/phy6222_app.sct`  | 单块 SRAM 映像 |
+| `keil/phy6222_boot.uvprojx` | `keil/phy6222_boot.sct` | 主体 + 0x1FFFF400 搬运代码 |
+| `keil/phy6222_app.uvprojx`  | `keil/phy6222_app.sct`  | 单块 SRAM 映像 |
 
 Boot 只编译 BSP + 驱动中必要的部分;App 额外编译应用层。
 未引用的段由 armlink 自动丢弃。
