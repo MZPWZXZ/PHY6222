@@ -1,0 +1,21 @@
+# 构建产物
+build/
+dist/
+*.o
+*.obj
+*.elf
+*.map
+*.a
+__pycache__/
+*.pyc
+
+# 编辑器/IDE
+.vscode/
+.idea/
+*.uvguix.*
+*.swp
+*~
+
+# 临时文件
+*.raw
+*.tmp

@@ -1,0 +1,23 @@
+* text=auto eol=lf
+
+# 源码/文档统一 LF
+*.c    text
+*.h    text
+*.S    text
+*.s    text
+*.ld   text
+*.md   text
+*.txt  text
+*.py   text
+*.bat  text eol=crlf
+*.ps1  text eol=crlf
+
+# 原厂 SDK 按原样保存(不做换行/编码转换)
+third_party/** -text
+
+# 二进制
+*.hex  text
+*.bin  binary
+*.lib  binary
+*.a    binary
+*.pdf  binary

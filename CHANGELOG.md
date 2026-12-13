@@ -1,0 +1,26 @@
+# CHANGELOG
+
+## 2026-12-13
+
+### 2026-12-13 01 初始工程:PHY6222 Boot + APP 框架
+
+- 从原厂 **PHY62XX SDK 3.1.1** 裁剪出驱动/芯片头/OSAL/BLE 头文件,
+  放入 `third_party/phy62xx_sdk/`;驱动源码保持原样,仅
+  `components/driver/flash/flash.c` 删除 `hal_cache_tag_flush()` 的
+  `static`(GCC 兼容性,已在 THIRD_PARTY_NOTICES 登记)。
+- 新增 GCC 适配层 `port/`:
+  - `phy6222_startup.S`:复位入口 + 向量表(不写 VTOR);
+  - `rom_symbols.ld`:由 `misc/bb_rom_sym_m0.txt` 生成的 ROM 绝对符号;
+  - `libc_shim.c`、`pwrmgr_stub.c`。
+- 新增 `config/`:ARMCC→GCC 关键字兼容头、芯片/低功耗宏、
+  `system_ARMCM0.h` 最小实现。
+- 新增分层结构:BSP(`src/bsp/`:clock/uart/led/delay + board.h)、
+  应用示例(`src/app/`)、串口 IAP(`boot/`)、共享层
+  (`shared/`:flash_map.h、image.h、CRC32)。
+- 新增 CMake 构建:`phy6222_boot.elf`、`phy6222_app.elf`,
+  `build.bat` 一键构建;`tools/mkimage.py` 生成带头部与 CRC32 的 APP 镜像,
+  `tools/iap_host.py` 为上位机。
+- 新增文档:README、AGENTS、docs/architecture.md、docs/iap_protocol.md、
+  docs/porting.md、THIRD_PARTY_NOTICES.md。
+- 验证:两目标编译链接通过;Boot SRAM 10620B(loader 88B),
+  APP 7636B;`dist/phy6222_app.bin` 头部与 CRC32 校验通过。
